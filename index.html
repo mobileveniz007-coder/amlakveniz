@@ -1,0 +1,1689 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f7d9c6">
+<title>املاک کرونگ — خرید، فروش، رهن و اجاره</title>
+<meta name="description" content="املاک کرونگ؛ خرید، فروش، رهن و اجاره ملک با مشخصات کامل، مدیریت پرونده‌ها و امکان افزودن عکس و ویدیو.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --peach:#f7d9c6; --peach2:#fbe7da; --peach3:#fdf0e7;
+    --ink:#1d1a1c; --muted:#5c5156; --light:#8a7f83;
+    --orange:#f39419; --heart:#ff4d5e;
+    --ease:cubic-bezier(.65,0,.35,1); --out:cubic-bezier(.16,1,.3,1);
+    --pad:clamp(20px,6vw,120px);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{background:var(--peach);scroll-behavior:smooth}
+  body{font-family:"Vazirmatn",system-ui,sans-serif;color:var(--ink);background:linear-gradient(to bottom,var(--peach) 0 95vh,var(--peach2) 150vh,var(--peach3) 100%);overflow-x:hidden;min-height:100vh;-webkit-font-smoothing:antialiased}
+  body.modal-open{overflow:hidden}
+  img,video{display:block;max-width:100%}
+  button,input,select,textarea{font:inherit;color:inherit;border:0;background:none}
+  a{color:inherit;text-decoration:none}
+  button{cursor:pointer}
+  .nav{position:fixed;top:0;left:0;right:0;height:74px;z-index:60;display:flex;align-items:center;justify-content:space-between;padding:0 var(--pad);color:rgba(255,255,255,.94);border-bottom:1px solid rgba(255,255,255,.25);background:transparent;transition:background .45s,color .45s,border-color .45s}
+  .nav.solid{background:rgba(247,217,198,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);color:var(--ink);border-bottom-color:rgba(29,26,28,.08)}
+  .nav-right,.nav-leftside{display:flex;align-items:center;gap:18px}
+  .logo{font-size:28px;font-weight:800}
+  .nav-divider{width:1px;height:38px;background:currentColor;opacity:.35}
+  .nav-loc{font-size:13px;opacity:.9}
+  .nav-links{position:absolute;left:50%;top:0;height:74px;transform:translateX(-50%);display:flex;align-items:center;gap:34px}
+  .nav-link{font-size:14px;font-weight:500;position:relative;padding:8px 0;white-space:nowrap}
+  .nav-link::after{content:"";position:absolute;left:0;right:0;bottom:2px;height:1.5px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s var(--ease)}
+  .nav-link:hover::after{transform:scaleX(1);transform-origin:right}
+  .nav-cta{padding:10px 18px;border:1.5px solid currentColor;border-radius:10px;font-size:13px;font-weight:700}
+  .nav-cta:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+  .hero{position:relative;height:100vh;min-height:680px;overflow:hidden;isolation:isolate}
+  .slide-stack{position:absolute;inset:0;z-index:1;will-change:transform}
+  .slide{position:absolute;inset:0;visibility:hidden;overflow:hidden}
+  .slide.current{visibility:visible;z-index:2}
+  .slide.incoming{visibility:visible;z-index:4}
+  .slide-photo{position:absolute;inset:-3%;background-size:cover;background-position:center;transform:scale(1.04);will-change:transform}
+  .slide-tint{position:absolute;inset:0;background:linear-gradient(180deg,rgba(55,40,35,.45) 0%,rgba(55,40,35,.10) 28%,transparent 48%),linear-gradient(90deg,rgba(45,30,28,.25) 0%,transparent 45%)}
+  .slide-title{position:absolute;z-index:3;left:50%;top:calc(74px + 8vh);transform:translateX(-50%);width:min(860px,72vw);max-width:72vw;color:#fff;text-align:center}
+  .slide-title .line{display:block;font-size:clamp(38px,6.2vw,96px);font-weight:800;line-height:1.08;letter-spacing:-.02em;text-shadow:0 8px 30px rgba(30,15,10,.18)}
+  .slide-title .line span{display:inline-block;background:linear-gradient(to bottom,rgba(255,255,255,.98) 0%,rgba(255,255,255,.92) 45%,rgba(255,255,255,.35) 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+  .slide-sub{margin:18px auto 0;font-size:clamp(14px,1.4vw,20px);color:rgba(255,255,255,.92);max-width:620px;line-height:1.9;text-shadow:0 4px 18px rgba(30,15,10,.25)}
+  .mist{position:absolute;z-index:5;top:0;bottom:0;width:34vw;left:70vw;opacity:0;pointer-events:none;display:none;background:radial-gradient(ellipse at center,rgba(255,236,226,.75) 0%,rgba(255,236,226,.35) 42%,transparent 72%);filter:blur(10px)}
+  .bottom-fade{position:absolute;left:0;right:0;bottom:0;height:46%;z-index:8;pointer-events:none;background:linear-gradient(to bottom,rgba(247,217,198,0) 0%,rgba(247,217,198,.45) 45%,rgba(247,217,198,.92) 82%,#f7d9c6 100%)}
+  .rail{position:absolute;inset:0;z-index:10;pointer-events:none}
+  .thumb{position:absolute;z-index:12;pointer-events:auto;transition:top .9s var(--ease),left .9s var(--ease),width .9s var(--ease),height .9s var(--ease)}
+  .thumb-face{position:absolute;inset:0;border-radius:50%;overflow:hidden;border:3px solid rgba(255,255,255,.92);background-size:cover;background-position:center;box-shadow:0 10px 26px rgba(60,30,30,.28);transform:scale(0);transition:transform .7s var(--out),box-shadow .45s}
+  .rail.ready .thumb .thumb-face{transform:scale(1)}
+  .thumb:hover .thumb-face{transform:scale(1.07)}
+  .thumb.active .thumb-face{box-shadow:0 0 0 9px rgba(255,255,255,.55),0 14px 34px rgba(60,30,30,.34)}
+  .ring{position:absolute;z-index:8;border:1.6px solid rgba(255,255,255,.5);border-radius:50%;pointer-events:none;opacity:0;transition:top .9s var(--ease),left .9s var(--ease),width .9s var(--ease),height .9s var(--ease),opacity 1s var(--out)}
+  .rail.ready .ring{opacity:1}
+  .connector{position:absolute;z-index:20;height:3px;border-radius:3px;background:#fff;transform-origin:right center;transform:scaleX(0);opacity:0;transition:transform .6s var(--ease),opacity .35s}
+  .caption{position:absolute;z-index:40;display:flex;align-items:center;gap:16px;flex-direction:row-reverse;text-align:right;transform:translateY(-50%);pointer-events:none;transition:opacity .3s}
+  .cap-copy{clip-path:inset(0 100% 0 0);transition:clip-path .9s var(--out)}
+  .cap-copy h3{margin:0 0 4px;font-size:clamp(20px,2.1vw,34px);font-weight:700;color:#fff;text-shadow:0 3px 18px rgba(40,20,25,.35);white-space:nowrap}
+  .cap-copy p{margin:0;max-width:220px;font-size:12px;line-height:1.8;color:rgba(255,255,255,.9);text-shadow:0 2px 10px rgba(40,20,25,.3)}
+  .cap-bar{width:3px;height:84px;background:#fff;border-radius:3px;transform:scaleY(0);transform-origin:top;transition:transform .6s var(--ease)}
+  .rail.caption-ready .cap-copy{clip-path:inset(0 0 0 0)}
+  .rail.caption-ready .cap-bar{transform:scaleY(1)}
+  .rail.caption-ready .connector{transform:scaleX(1);opacity:1}
+  .rail.changing .caption{opacity:0}
+  .rail.changing .cap-copy{clip-path:inset(0 100% 0 0)}
+  .rail.changing .cap-bar{transform:scaleY(0)}
+  .rail.changing .connector{transform:scaleX(0);opacity:0}
+  .search-wrap{position:absolute;z-index:12;left:50%;bottom:calc(14vh + 10px);transform:translateX(-50%);width:min(980px,calc(100% - 40px))}
+  .search{display:flex;align-items:stretch;gap:6px;padding:10px;background:rgba(255,255,255,.94);border-radius:26px;box-shadow:0 18px 60px rgba(120,70,60,.16)}
+  .field{flex:1;min-width:0;padding:12px 14px;border-radius:14px;display:flex;align-items:center;gap:10px;cursor:pointer;transition:background .25s,box-shadow .25s}
+  .field:hover,.field.active{background:#fff;box-shadow:0 8px 24px rgba(120,80,70,.12)}
+  .field-icon{flex:none;color:var(--muted)}
+  .field-label{display:block;font-size:17px;font-weight:600;line-height:1.3}
+  .field-sub{display:block;font-size:12px;color:var(--light);margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .search-btn{flex:none;width:54px;min-height:54px;border-radius:14px;background:var(--ink);color:#fff;display:grid;place-items:center;align-self:center}
+  .search-btn:hover{transform:scale(1.04)}
+  .popover{position:absolute;top:calc(100% + 12px);background:#fff;border-radius:18px;padding:18px;box-shadow:0 24px 70px rgba(90,50,45,.2);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-8px);transition:.28s var(--out);z-index:20}
+  .popover.show{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0)}
+  .deal-pop{right:10%;width:300px}
+  .type-pop{right:34%;width:300px}
+  .budget-pop{left:70px;width:300px}
+  .pop-title{font-size:14px;font-weight:700;margin-bottom:12px}
+  .choice-list{display:flex;flex-wrap:wrap;gap:8px}
+  .choice{padding:10px 14px;border-radius:12px;background:#f8f1ec;border:1px solid rgba(29,26,28,.07);font-size:13px;font-weight:600}
+  .choice:hover,.choice.selected{background:var(--ink);color:#fff}
+  .budget-row input[type=range]{width:100%;accent-color:var(--orange)}
+  .budget-val{margin-top:10px;font-size:16px;font-weight:700}
+  .budget-val small{font-size:12px;color:var(--light);font-weight:500}
+  .section{padding:0 var(--pad) 90px;position:relative;z-index:14}
+  .stays{margin-top:-14vh}
+  .section-head{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:26px;flex-wrap:wrap}
+  .section-head h2{font-size:clamp(28px,3vw,42px);font-weight:800;line-height:1.2}
+  .eyebrow{font-size:12px;font-weight:700;color:var(--muted);margin-bottom:8px;display:block}
+  .lead{margin-top:10px;color:var(--muted);font-size:14px;line-height:2;max-width:720px}
+  .see-all{padding:10px 20px;border:1.5px solid var(--ink);border-radius:999px;font-size:13px;font-weight:600;white-space:nowrap}
+  .see-all:hover{background:var(--ink);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2vw,28px)}
+  .card{position:relative;aspect-ratio:3/4;border-radius:16px;overflow:hidden;background:#e9d3c6;box-shadow:0 12px 30px rgba(110,60,50,.14);cursor:pointer;opacity:0;transform:translateY(30px);transition:transform .8s var(--out),opacity .8s var(--out),box-shadow .4s}
+  .card.revealed{opacity:1;transform:translateY(0)}
+  .card:hover{transform:translateY(-6px);box-shadow:0 26px 54px rgba(110,60,50,.24)}
+  .card-img{position:absolute;inset:0;background-size:cover;background-position:center;transition:transform 1.1s var(--out)}
+  .card:hover .card-img{transform:scale(1.06)}
+  .card-shade{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(30,18,20,.08) 0%,transparent 35%,rgba(24,14,16,.18) 55%,rgba(24,14,16,.78) 100%)}
+  .card-price{position:absolute;top:12px;right:12px;padding:7px 10px;border-radius:8px;background:rgba(255,255,255,.88);backdrop-filter:blur(6px);font-size:13px;font-weight:800;line-height:1}
+  .card-price span{font-size:10px;font-weight:500;color:var(--muted);margin-right:4px}
+  .card-deal{position:absolute;top:12px;left:12px;padding:7px 10px;border-radius:8px;background:rgba(29,26,28,.72);color:#fff;font-size:11px;font-weight:700}
+  .heart-btn{position:absolute;top:52px;left:12px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;color:var(--ink);box-shadow:0 4px 12px rgba(40,20,20,.16);transition:transform .25s,color .25s}
+  .heart-btn:hover{transform:scale(1.08)}
+  .heart-btn.liked{color:var(--heart)}
+  .heart-btn.liked svg path{fill:currentColor}
+  .card-info{position:absolute;left:14px;right:14px;bottom:14px;color:#fff}
+  .card-info h3{font-size:17px;font-weight:700;margin-bottom:5px;line-height:1.5}
+  .card-loc{display:flex;align-items:center;gap:5px;font-size:12px;opacity:.92;margin-bottom:6px}
+  .card-meta{display:flex;gap:10px;font-size:11px;opacity:.9;flex-wrap:wrap}
+  .manager-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:28px;align-items:start}
+  .panel{background:rgba(255,255,255,.74);border:1px solid rgba(29,26,28,.08);border-radius:24px;box-shadow:0 16px 44px rgba(90,55,45,.08);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+  .manager-form{padding:24px}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .f{display:block;margin-bottom:14px;min-width:0}
+  .f>span{display:block;margin-bottom:7px;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .f input,.f select,.f textarea{width:100%;padding:13px 14px;border-radius:12px;background:#fff;border:1px solid rgba(29,26,28,.12);outline:none;transition:border-color .2s,box-shadow .2s}
+  .f input:focus,.f select:focus,.f textarea:focus{border-color:rgba(243,148,25,.7);box-shadow:0 0 0 4px rgba(243,148,25,.09)}
+  .f textarea{resize:vertical;min-height:96px;line-height:1.9}
+  .f input[type=file]{padding:10px;background:#fff8f3}
+  .form-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+  .btn-primary,.btn-ghost{height:48px;padding:0 24px;border-radius:14px;font-size:14px;font-weight:700;transition:transform .2s,background .2s}
+  .btn-primary{background:var(--ink);color:#fff}
+  .btn-primary:hover,.btn-ghost:hover{transform:translateY(-2px)}
+  .btn-ghost{border:1px solid rgba(29,26,28,.18);background:transparent}
+  .form-note{margin-top:12px;font-size:12px;color:var(--light);line-height:1.9;min-height:1.9em}
+  .media-preview{display:flex;flex-wrap:wrap;gap:10px;margin:4px 0 12px}
+  .prev{width:88px;height:88px;border-radius:12px;overflow:hidden;background:#efe2d8;border:1px solid rgba(29,26,28,.08);position:relative}
+  .prev img,.prev video{width:100%;height:100%;object-fit:cover}
+  .prev-x{position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.58);color:#fff;font-size:12px;display:grid;place-items:center;cursor:pointer;border:0}
+  .manager-list-wrap{padding:22px}
+  .list-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+  .list-head h3{font-size:24px;font-weight:800}
+  .list-count{font-size:13px;color:var(--muted);background:#f8efe8;padding:7px 12px;border-radius:999px}
+  .manager-list{display:flex;flex-direction:column;gap:14px;max-height:760px;overflow:auto;padding-left:4px}
+  .empty{padding:30px 18px;border:1px dashed rgba(29,26,28,.2);border-radius:16px;color:var(--muted);line-height:2;text-align:center;background:#fffaf7}
+  .prop-item{display:grid;grid-template-columns:112px 1fr;gap:14px;padding:12px;border-radius:16px;background:#fff;border:1px solid rgba(29,26,28,.07)}
+  .prop-thumb{width:112px;height:112px;border-radius:12px;background:#ecdccc center/cover no-repeat;overflow:hidden}
+  .prop-thumb img,.prop-thumb video{width:100%;height:100%;object-fit:cover}
+  .prop-meta h4{margin:0 0 6px;font-size:17px;line-height:1.6}
+  .prop-meta p{margin:0 0 10px;font-size:12px;color:var(--muted);line-height:1.8}
+  .badges{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+  .badge{font-size:11px;padding:5px 9px;border-radius:999px;background:#f8eee7;color:#6a4b3d}
+  .badge.deal{background:#1d1a1c;color:#fff}
+  .prop-actions{display:flex;gap:8px;flex-wrap:wrap}
+  .mini-btn{padding:8px 12px;border-radius:10px;font-size:12px;font-weight:700;border:1px solid rgba(29,26,28,.14);background:#fff}
+  .mini-btn:hover{background:#f8f1ec}
+  .mini-btn.danger{color:#b33a42;border-color:rgba(179,58,66,.2)}
+  .detail{position:fixed;inset:0;z-index:80;overflow-y:auto;overflow-x:hidden;background:#fff;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .45s,visibility .45s}
+  .detail.open{opacity:1;visibility:visible;pointer-events:auto}
+  .detail::before{content:"";position:absolute;left:0;right:0;top:0;height:280px;background:var(--peach)}
+  .detail-inner{position:relative;max-width:1400px;margin:0 auto;padding:100px var(--pad) 90px}
+  .crumb{font-size:13px;color:var(--muted);margin-bottom:18px}
+  .crumb a{font-weight:600;color:var(--ink)}
+  .detail-grid{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(24px,4vw,60px);align-items:start}
+  .detail-photo{position:relative;aspect-ratio:4/3.5;border-radius:14px;overflow:hidden;background:#ead4c5}
+  .detail-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .detail-photo .heart-btn{top:16px;left:16px}
+  .interiors{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+  .interior{aspect-ratio:1;border-radius:12px;background-size:cover;background-position:center;position:relative;overflow:hidden;cursor:pointer}
+  .interior.more{display:grid;place-items:center}
+  .interior.more::after{content:"";position:absolute;inset:0;background:rgba(24,16,18,.45)}
+  .interior.more span{position:relative;z-index:1;color:#fff;font-size:22px;font-weight:700}
+  .detail-copy h1{font-size:clamp(28px,3vw,42px);font-weight:800;line-height:1.25;margin-bottom:10px}
+  .detail-loc{color:var(--muted);margin-bottom:20px;font-size:14px}
+  .about-title{font-size:22px;font-weight:800;margin-bottom:10px}
+  .about-text{color:var(--muted);line-height:2;margin-bottom:22px;font-size:14px}
+  .info-card{padding:22px;border:1px solid rgba(29,26,28,.08);border-radius:20px;box-shadow:0 16px 44px rgba(90,55,45,.08);background:#fff}
+  .price-line{font-size:30px;font-weight:800;margin-bottom:16px}
+  .price-line span{font-size:14px;font-weight:500;color:var(--light);margin-right:6px}
+  .info-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+  .info-box{background:#f8f3f0;border-radius:12px;padding:12px 14px}
+  .info-box small{display:block;font-size:11px;color:var(--light);margin-bottom:4px}
+  .info-box b{font-size:15px}
+  .call-btn{width:100%;height:50px;border-radius:14px;background:var(--orange);color:#fff;font-size:15px;font-weight:800}
+  .call-btn:hover{filter:brightness(.96)}
+  .detail-video{margin-top:18px}
+  .detail-video video{width:100%;border-radius:14px;background:#000;max-height:360px}
+  .similar{margin-top:70px}
+  .similar h2{font-size:30px;font-weight:800;margin-bottom:20px}
+  .flight{position:fixed;z-index:90;background-size:cover;background-position:center;border-radius:12px;pointer-events:none;box-shadow:0 20px 50px rgba(70,35,30,.3)}
+  .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s var(--out),transform .7s var(--out)}
+  .detail.open .reveal{opacity:1;transform:none}
+  /* auth/admin */
+  .lock-panel{padding:34px 24px;text-align:center;max-width:720px;margin:0 auto}
+  .lock-icon{font-size:34px;margin-bottom:10px}
+  .lock-panel h3{font-size:26px;font-weight:800;margin-bottom:8px}
+  .lock-panel p{color:var(--muted);line-height:1.9}
+  .admin-area{margin-top:0}
+  .admin-settings{margin-top:22px;padding:22px}
+  .modal{position:fixed;inset:0;z-index:120;display:none;align-items:center;justify-content:center;padding:20px}
+  .modal.show{display:flex}
+  .modal-backdrop{position:absolute;inset:0;background:rgba(29,26,28,.38);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+  .modal-card{position:relative;width:min(520px,100%);background:#fff;border-radius:24px;padding:24px;box-shadow:0 24px 70px rgba(40,20,20,.22);border:1px solid rgba(29,26,28,.08)}
+  .modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+  .modal-head h3{font-size:24px;font-weight:800;margin:0}
+  .modal-close{width:38px;height:38px;border-radius:10px;border:1px solid rgba(29,26,28,.12);background:#fff;font-size:20px;line-height:1}
+  .modal-close:hover{background:#f8f1ec}
+  .admin-badge{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:#eef8f0;color:#2f6a45;font-size:12px;font-weight:700}
+  .admin-badge.off{background:#f8efef;color:#8a4a4a}
+  .private-note{font-size:12px;color:#8a5a3a;background:#fff7f1;border:1px dashed rgba(138,90,58,.25);padding:10px 12px;border-radius:12px;line-height:1.8}
+  @media (max-width:1100px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.manager-grid{grid-template-columns:1fr}.detail-grid{grid-template-columns:1fr}.rail .caption,.rail .connector{display:none!important}}
+  @media (max-width:700px){
+    .nav-links{display:none}.nav-divider,.nav-loc{display:none}.logo{font-size:22px}
+    .slide-title{left:50%;right:auto;transform:translateX(-50%);width:88vw;max-width:88vw;top:calc(74px + 6vh);text-align:center}
+    .slide-title .line{font-size:clamp(34px,10vw,64px)}
+    .slide-sub{max-width:100%;}
+    .rail .caption,.rail .connector{display:none!important}
+    .search{flex-direction:column;gap:4px;border-radius:22px}
+    .search-btn{width:100%;height:48px}
+    .deal-pop,.type-pop,.budget-pop{left:10px;right:10px;width:auto}
+    .stays{margin-top:-6vh}
+    .form-row{grid-template-columns:1fr}
+    .prop-item{grid-template-columns:1fr}
+    .prop-thumb{width:100%;height:180px}
+    .section{padding-bottom:64px}
+    .info-grid{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+
+<header class="nav" id="nav">
+  <div class="nav-right">
+    <a class="logo" href="#" id="logo">املاک کرونگ</a>
+  </div>
+  <nav class="nav-links">
+    <a class="nav-link" href="#stays">خرید</a>
+    <a class="nav-link" href="#stays" id="rentLink">رهن و اجاره</a>
+    <a class="nav-link" href="#property-manager">ثبت ملک</a>
+  </nav>
+  <div class="nav-leftside">
+    <button class="nav-cta" id="authBtn" type="button">ورود مدیر</button>
+  </div>
+</header>
+
+<main id="landing">
+  <section class="hero" id="hero">
+    <div class="slide-stack" id="slideStack"></div>
+    <div class="mist" id="mist"></div>
+    <div class="bottom-fade"></div>
+    <div class="rail" id="rail">
+      <div class="ring" id="ringOuter"></div>
+      <div class="ring" id="ringInner"></div>
+      <div class="connector" id="connector"></div>
+      <div class="caption" id="caption">
+        <div class="cap-copy"><h3 id="capTitle">ملک رویایی شما</h3><p id="capDesc">خرید، فروش، رهن و اجاره ملک با اطمینان.</p></div>
+        <div class="cap-bar"></div>
+      </div>
+      <div id="thumbs"></div>
+    </div>
+    <div class="search-wrap">
+      <form class="search" id="searchForm" autocomplete="off">
+        <div class="field active" data-field="deal">
+          <span class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 9l1-5h16l1 5"/><path d="M3 9a2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0 2 2 0 1 0 4 0"/><path d="M5 22V11.85M19 22V11.85M9 22v-6h6v6"/></svg></span>
+          <div><span class="field-label">نوع معامله</span><span class="field-sub" id="subDeal">خرید / فروش / رهن / اجاره</span></div>
+        </div>
+        <div class="field" data-field="type">
+          <span class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
+          <div><span class="field-label">نوع ملک</span><span class="field-sub" id="subType">آپارتمان، ویلا، اداری...</span></div>
+        </div>
+        <div class="field" data-field="budget">
+          <span class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><circle cx="16" cy="13" r="1.5"/></svg></span>
+          <div><span class="field-label">بودجه</span><span class="field-sub" id="subBudget">تا سقف دلخواه</span></div>
+        </div>
+        <div class="field" data-field="area">
+          <span class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg></span>
+          <div><span class="field-label">منطقه</span><span class="field-sub" id="subArea">همه مناطق</span></div>
+        </div>
+        <button class="search-btn" type="submit" aria-label="جستجو">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        </button>
+
+        <div class="popover deal-pop" id="dealPop">
+          <div class="pop-title">نوع معامله</div>
+          <div class="choice-list">
+            <button type="button" class="choice" data-deal="">همه</button>
+            <button type="button" class="choice" data-deal="خرید">خرید</button>
+            <button type="button" class="choice" data-deal="فروش">فروش</button>
+            <button type="button" class="choice" data-deal="رهن">رهن</button>
+            <button type="button" class="choice" data-deal="اجاره">اجاره</button>
+            <button type="button" class="choice" data-deal="رهن و اجاره">رهن و اجاره</button>
+          </div>
+        </div>
+        <div class="popover type-pop" id="typePop">
+          <div class="pop-title">نوع ملک</div>
+          <div class="choice-list">
+            <button type="button" class="choice" data-ptype="">همه</button>
+            <button type="button" class="choice" data-ptype="آپارتمان">آپارتمان</button>
+            <button type="button" class="choice" data-ptype="ویلا">ویلا</button>
+            <button type="button" class="choice" data-ptype="خانه">خانه</button>
+            <button type="button" class="choice" data-ptype="اداری">اداری</button>
+            <button type="button" class="choice" data-ptype="زمین">زمین</button>
+          </div>
+        </div>
+        <div class="popover budget-pop" id="budgetPop">
+          <div class="pop-title">سقف بودجه (میلیون تومان)</div>
+          <div class="budget-row">
+            <input id="budgetInput" type="range" min="500" max="60000" step="500" value="60000">
+            <div class="budget-val"><span id="budgetValue">۶۰،۰۰۰</span> <small>میلیون تومان</small></div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="section stays" id="stays">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">فرصت‌های منتخب</span>
+        <h2>ملک‌های پیشنهادی</h2>
+      </div>
+      <button class="see-all" id="seeAllBtn" type="button">نمایش همه</button>
+    </div>
+    <div class="cards" id="cardsGrid"></div>
+  </section>
+
+  <section class="section" id="property-manager">
+    <div class="section-head">
+      <div>
+        <span class="eyebrow">پنل مدیریت</span>
+        <h2>مدیریت املاک</h2>
+        <p class="lead">این بخش فقط برای مدیر است. مدیر به همه اطلاعات (شامل آدرس کامل و شماره تماس مالک) دسترسی دارد. کاربران عادی این اطلاعات را نمی‌بینند.</p>
+      </div>
+    </div>
+
+    <div id="adminLocked" class="panel lock-panel">
+      <div class="lock-icon">🔒</div>
+      <h3>ورود مدیر</h3>
+      <p>برای دسترسی به بخش مدیریت، وارد شوید.</p>
+      <button type="button" class="btn-primary" id="openLoginFromLock">ورود به پنل مدیریت</button>
+      <p class="form-note" style="margin-top:14px">نام کاربری و رمز پیش‌فرض: <b>admin</b> / <b>1234</b> (قابل تغییر)</p>
+    </div>
+
+    <div id="adminArea" class="admin-area" style="display:none">
+    <div class="manager-grid">
+      <form class="panel manager-form" id="propertyForm">
+        <input type="hidden" id="propId">
+        <div class="form-row">
+          <label class="f"><span>عنوان ملک</span><input id="propTitle" required placeholder="مثلاً آپارتمان ۱۲۰ متری نیاوران"></label>
+          <label class="f"><span>نوع معامله</span>
+            <select id="propDeal">
+              <option value="فروش">فروش</option>
+              <option value="خرید">خرید</option>
+              <option value="رهن و اجاره">رهن و اجاره</option>
+              <option value="رهن">رهن</option>
+              <option value="اجاره">اجاره</option>
+            </select>
+          </label>
+        </div>
+        <div class="form-row">
+          <label class="f"><span>نوع ملک</span>
+            <select id="propType">
+              <option>آپارتمان</option><option>ویلا</option><option>خانه</option><option>اداری</option><option>زمین</option>
+            </select>
+          </label>
+          <label class="f"><span>منطقه / محله</span><input id="propArea" required placeholder="مثلاً سعادت‌آباد، تهران"></label>
+        </div>
+        <div class="form-row">
+          <label class="f"><span>قیمت (میلیون تومان)</span><input id="propPrice" type="number" min="0" step="1" required placeholder="مثلاً 12500"></label>
+          <label class="f"><span>متراژ (متر)</span><input id="propSize" type="number" min="0" step="1" placeholder="مثلاً 120"></label>
+        </div>
+        <div class="form-row">
+          <label class="f"><span>تعداد خواب</span><input id="propBeds" type="number" min="0" step="1" placeholder="مثلاً 3"></label>
+          <label class="f"><span>شماره تماس مالک (فقط مدیر)</span><input id="propPhone" placeholder="مثلاً 0912xxxxxxx"></label>
+        </div>
+        <label class="f"><span>آدرس کامل ملک (فقط مدیر)</span><input id="propAddress" placeholder="مثلاً تهران، سعادت‌آباد، خیابان ... پلاک ..."></label>
+        <label class="f"><span>توضیحات (قابل نمایش برای کاربر)</span><textarea id="propDesc" placeholder="امکانات، دسترسی، شرایط معامله و ..."></textarea></label>
+        <div class="form-row">
+          <label class="f"><span>عکس‌های ملک</span><input id="propPhotos" type="file" accept="image/*" multiple></label>
+          <label class="f"><span>ویدیو ملک</span><input id="propVideo" type="file" accept="video/*"></label>
+        </div>
+        <div class="media-preview" id="mediaPreview"><span style="font-size:12px;color:#8a7f83">پیش‌نمایش عکس و ویدیو اینجا نمایش داده می‌شود.</span></div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="saveBtn">ذخیره ملک</button>
+          <button type="button" class="btn-ghost" id="resetBtn">فرم جدید</button>
+        </div>
+        <p class="form-note" id="formNote">عکس‌ها برای ذخیره محلی فشرده می‌شوند. برای ویدیو، فایل کوچک‌تر (ترجیحاً زیر ۸ مگابایت) مناسب است.</p>
+      
+                    <div style="margin-top:14px;padding-top:14px;border-top:1px solid #eee4d5">
+            <div class="panel-title" style="margin-bottom:10px">
+              <h3 style="font-size:22px">ذخیره‌سازی مشترک (بک‌اند)</h3>
+            </div>
+            <p style="font-size:13px;color:#6a6054;line-height:1.9;margin-bottom:10px">برای اینکه تغییرات مدیر <b>برای همه کاربران</b> به‌صورت خودکار ذخیره و نمایش داده شود، اطلاعات Supabase را وارد کنید (یک‌بار). اگر خالی بماند، حالت فایل JSON محلی/دستی فعال می‌ماند.</p>
+            <div class="form-row">
+              <label class="f"><span>Supabase URL</span><input id="sbUrl" placeholder="https://xxxx.supabase.co"></label>
+              <label class="f"><span>Supabase Anon Key</span><input id="sbKey" placeholder="eyJ..."></label>
+            </div>
+            <div class="form-row">
+              <label class="f"><span>نام جدول (Table)</span><input id="sbTable" placeholder="properties" value="properties"></label>
+              <label class="f"><span>شناسه رکورد مشترک (Row ID)</span><input id="sbRowId" placeholder="main" value="main"></label>
+            </div>
+            <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:4px">
+              <button class="btn" type="button" id="saveBackendBtn">ذخیره تنظیمات بک‌اند</button>
+              <button class="btn soft" type="button" id="testBackendBtn">تست اتصال</button>
+              <button class="btn soft" type="button" id="syncBackendBtn">ارسال داده‌های فعلی به بک‌اند</button>
+            </div>
+            <div class="form-note" id="backendNote">وضعیت بک‌اند: تنظیم نشده (از حالت محلی/فایل JSON استفاده می‌شود).</div>
+
+            <div style="margin-top:12px;padding-top:12px;border-top:1px dashed #eadfce">
+              <p style="font-size:12px;color:#6a6054;line-height:1.9;margin-bottom:8px">روش جایگزین (بدون بک‌اند): دانلود فایل <b>properties.json</b> و جایگزینی کنار <b>index.html</b> روی هاست.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap">
+                <button class="btn soft" type="button" id="exportPropsBtn">دانلود فایل properties.json</button>
+                <button class="btn soft" type="button" id="importPropsBtn">ورود فایل properties.json</button>
+                <input type="file" id="importPropsInput" accept="application/json,.json" style="display:none">
+              </div>
+              <div class="form-note" id="publishNote">وضعیت انتشار فایل: در انتظار.</div>
+            </div>
+          </div>
+        </form>
+
+      <div class="panel manager-list-wrap">
+        <div class="list-head">
+          <h3>پرونده‌های شما</h3>
+          <span class="list-count" id="propCount">۰ ملک</span>
+        </div>
+        <div class="manager-list" id="managerList"></div>
+      </div>
+
+      <div class="panel admin-settings">
+        <div class="list-head">
+          <h3>تنظیمات حساب مدیر</h3>
+          <span class="list-count" id="adminStatus">مدیر فعال</span>
+        </div>
+        <form id="adminSettingsForm">
+          <div class="form-row">
+            <label class="f"><span>نام کاربری جدید</span><input id="adminUserInput" autocomplete="username"></label>
+            <label class="f"><span>رمز عبور جدید</span><input id="adminPassInput" type="password" autocomplete="new-password" placeholder="در صورت تغییر وارد کنید"></label>
+          </div>
+          <div class="form-row">
+            <label class="f"><span>تکرار رمز عبور جدید</span><input id="adminPassConfirm" type="password" autocomplete="new-password" placeholder="تکرار رمز"></label>
+            <div class="f" style="display:flex;align-items:flex-end"><button type="submit" class="btn-primary" style="width:100%">ذخیره تنظیمات مدیر</button></div>
+          </div>
+          <p class="form-note" id="adminSettingsNote">نام کاربری و رمز عبور مدیر از اینجا قابل تغییر است.</p>
+        </form>
+        <div class="form-actions" style="margin-top:10px">
+          <button type="button" class="btn-ghost" id="logoutBtn">خروج از حساب مدیر</button>
+        </div>
+      </div>
+    </div>
+    </div>
+  </section>
+</main>
+
+<section class="detail" id="detail" aria-hidden="true">
+  <div class="detail-inner">
+    <div class="crumb" id="crumb"></div>
+    <div class="detail-grid">
+      <div>
+        <div class="detail-photo reveal" id="detailPhoto">
+          <img id="detailImg" alt="">
+          <button class="heart-btn" id="detailHeart" aria-label="ذخیره"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg></button>
+        </div>
+        <div class="interiors reveal" id="detailThumbs"></div>
+        <div class="detail-video reveal" id="detailVideoWrap" style="display:none"></div>
+      </div>
+      <div class="detail-copy">
+        <h1 class="reveal" id="detailName"></h1>
+        <p class="detail-loc reveal" id="detailLoc"></p>
+        <h2 class="about-title reveal">درباره این ملک</h2>
+        <p class="about-text reveal" id="detailDesc"></p>
+        <div class="info-card reveal">
+          <div class="price-line"><span id="detailPrice"></span><span id="detailUnit"></span></div>
+          <div class="info-grid">
+            <div class="info-box"><small>نوع معامله</small><b id="detailDeal"></b></div>
+            <div class="info-box"><small>نوع ملک</small><b id="detailType"></b></div>
+            <div class="info-box"><small>متراژ</small><b id="detailSize"></b></div>
+            <div class="info-box"><small>خواب</small><b id="detailBeds"></b></div>
+          </div>
+          <button class="call-btn" id="callBtn" type="button">درخواست بازدید / تماس</button>
+        </div>
+      </div>
+    </div>
+    <div class="similar">
+      <h2 class="reveal">ملک‌های مشابه</h2>
+      <div class="cards" id="similarGrid"></div>
+    </div>
+  </div>
+</section>
+
+<div class="modal" id="loginModal" aria-hidden="true">
+  <div class="modal-backdrop" id="loginBackdrop"></div>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-head">
+      <h3 id="loginTitle">ورود مدیر</h3>
+      <button type="button" class="modal-close" id="loginClose" aria-label="بستن">×</button>
+    </div>
+    <p style="color:#5c5156;font-size:13px;line-height:1.9;margin-bottom:14px">برای مدیریت املاک، نام کاربری و رمز عبور را وارد کنید.</p>
+    <form id="loginForm">
+      <label class="f"><span>نام کاربری</span><input id="loginUser" autocomplete="username" required></label>
+      <label class="f"><span>رمز عبور</span><input id="loginPass" type="password" autocomplete="current-password" required></label>
+      <div class="form-actions">
+        <button type="submit" class="btn-primary">ورود</button>
+        <button type="button" class="btn-ghost" id="loginCancel">انصراف</button>
+      </div>
+      <p class="form-note" id="loginNote"></p>
+    </form>
+  </div>
+</div>
+
+<script>
+(() => {
+  const $ = (s, r=document) => r.querySelector(s);
+  const $$ = (s, r=document) => Array.from(r.querySelectorAll(s));
+  const faNum = v => String(v ?? '').replace(/\d/g, d => '\u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9'[d]);
+  const esc = s => String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+  const uid = () => 'p_' + Date.now().toString(36) + '_' + Math.random().toString(36).slice(2,8);
+
+  const IMG = (id) => `https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/${id}`;
+  const HERO = [
+    IMG('hf_20261115_005348_d02f5076-330a-4062-960b-b000a310d6e4.png'),
+    IMG('hf_20261115_005347_2a7781a6-ffd1-48f1-bb19-051b67063047.png'),
+    IMG('hf_20261115_005347_73725010-6ca6-46d8-a732-fc33275a02e0.png')
+  ];
+  const THUMBS = [
+    IMG('hf_20261115_005347_c5667173-fd6e-4dcb-9547-6c4518e19388.png'),
+    IMG('hf_20261115_005347_e2768ec3-714b-47bc-b03e-4fc6794d5dd9.png'),
+    IMG('hf_20261115_005347_2697af01-b81b-4c9e-bb4f-7200cb1aa1e8.png')
+  ];
+  const DEMO = [
+    IMG('hf_20261115_005347_d7535a9a-29c3-4714-9c2a-4b8934ed1df2.png'),
+    IMG('hf_20261115_005405_6867b7fa-e6ec-4c5c-a810-aea29a94cce4.png'),
+    IMG('hf_20261115_005408_78f07613-5823-4ef1-94a9-cbf8977e5c38.png'),
+    IMG('hf_20261115_005408_816e6775-3733-4270-8e1f-bbf270fe3fff.png'),
+    IMG('hf_20261115_005408_bf9bfa74-cb9c-4055-a632-b725670fdc9d.png'),
+    IMG('hf_20261115_005413_84e12590-d5b2-4676-9600-c31c6cd0b0f4.png'),
+    IMG('hf_20261115_005414_da006178-018e-4ed8-b340-f6a70f18f1bc.png'),
+    IMG('hf_20261115_005417_3c7632ad-341c-4e40-b370-db3c3aaf479e.png')
+  ];
+  const INTERIORS = [
+    IMG('hf_20261115_005420_531ca3bc-da2a-48a8-9506-30b46f6725a5.png'),
+    IMG('hf_20261115_005422_3d48e291-6d44-46fa-a18e-ab2f7c791839.png'),
+    IMG('hf_20261115_005426_0b8053b2-b0af-4629-85b1-5800d8f100d0.png')
+  ];
+
+  const SLIDES = [
+    { title:['\u062e\u0627\u0646\u0647\u200c\u0627\u06cc \u06a9\u0647','\u0634\u0627\u06cc\u0633\u062a\u0647 \u0634\u0645\u0627\u0633\u062a'], sub:'\u062e\u0631\u06cc\u062f\u060c \u0641\u0631\u0648\u0634\u060c \u0631\u0647\u0646 \u0648 \u0627\u062c\u0627\u0631\u0647 \u0645\u0644\u06a9 \u0628\u0627 \u0627\u0637\u0645\u06cc\u0646\u0627\u0646\u061b \u0628\u0647\u062a\u0631\u06cc\u0646 \u0641\u0631\u0635\u062a\u200c\u0647\u0627 \u0631\u0627 \u06cc\u06a9\u200c\u062c\u0627 \u0628\u0628\u06cc\u0646\u06cc\u062f.', capTitle:'\u0645\u0644\u06a9 \u0631\u0648\u06cc\u0627\u06cc\u06cc \u0634\u0645\u0627', capDesc:'\u0641\u0631\u0635\u062a\u200c\u0647\u0627\u06cc \u0645\u0646\u062a\u062e\u0628 \u0628\u0631\u0627\u06cc \u062e\u0631\u06cc\u062f \u0648 \u0633\u0631\u0645\u0627\u06cc\u0647\u200c\u06af\u0630\u0627\u0631\u06cc.', photo:HERO[0], thumb:THUMBS[0], pos:'center 60%' },
+    { title:['\u0633\u0631\u0645\u0627\u06cc\u0647\u200c\u06af\u0630\u0627\u0631\u06cc','\u0627\u0645\u0646 \u0648 \u0647\u0648\u0634\u0645\u0646\u062f'], sub:'\u0627\u0632 \u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646 \u0645\u062f\u0631\u0646 \u062a\u0627 \u0648\u06cc\u0644\u0627\u06cc \u0644\u0648\u06a9\u0633\u060c \u0645\u0644\u06a9\u06cc \u0645\u062a\u0646\u0627\u0633\u0628 \u0628\u0627 \u0647\u062f\u0641 \u0634\u0645\u0627.', capTitle:'\u0641\u0631\u0635\u062a\u200c\u0647\u0627\u06cc \u0633\u0631\u0645\u0627\u06cc\u0647\u200c\u06af\u0630\u0627\u0631\u06cc', capDesc:'\u0645\u0644\u06a9\u200c\u0647\u0627\u06cc \u0628\u0627 \u0627\u0631\u0632\u0634 \u0628\u0631\u0627\u06cc \u0631\u0634\u062f \u0633\u0631\u0645\u0627\u06cc\u0647.', photo:HERO[1], thumb:THUMBS[1], pos:'center 55%' },
+    { title:['\u0645\u0634\u0627\u0648\u0631\u0647 \u0627\u0645\u0644\u0627\u06a9','\u062d\u0631\u0641\u0647\u200c\u0627\u06cc \u0648 \u062f\u0642\u06cc\u0642'], sub:'\u0627\u0632 \u0628\u0627\u0632\u062f\u06cc\u062f \u062a\u0627 \u0639\u0642\u062f \u0642\u0631\u0627\u0631\u062f\u0627\u062f\u060c \u06a9\u0646\u0627\u0631 \u0634\u0645\u0627 \u0647\u0633\u062a\u06cc\u0645.', capTitle:'\u0647\u0645\u0631\u0627\u0647 \u0634\u0645\u0627 \u062a\u0627 \u0645\u0639\u0627\u0645\u0644\u0647', capDesc:'\u0634\u0641\u0627\u0641\u060c \u0633\u0631\u06cc\u0639 \u0648 \u0645\u0637\u0645\u0626\u0646.', photo:HERO[2], thumb:THUMBS[2], pos:'center 40%' }
+  ];
+
+  const DEFAULTS = [
+    {id:'d1', name:'\u0648\u06cc\u0644\u0627\u06cc \u0645\u062f\u0631\u0646 \u0627\u0644\u0647\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u0648\u06cc\u0644\u0627', area:'\u0627\u0644\u0647\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:45000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:320, beds:4, phone:'021-22000001', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0627\u0644\u0647\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0641\u0631\u0634\u062a\u0647', desc:'\u0648\u06cc\u0644\u0627\u06cc \u0644\u0648\u06a9\u0633 \u0628\u0627 \u0646\u0648\u0631\u06af\u06cc\u0631\u06cc \u0639\u0627\u0644\u06cc\u060c \u062d\u06cc\u0627\u0637 \u062f\u0644\u200c\u0628\u0627\u0632 \u0648 \u062f\u0633\u062a\u0631\u0633\u06cc \u0633\u0631\u06cc\u0639.', photos:[DEMO[0],INTERIORS[0],INTERIORS[1],INTERIORS[2]], video:''},
+    {id:'d2', name:'\u062e\u0627\u0646\u0647 \u0628\u0627\u063a \u0646\u06cc\u0627\u0648\u0631\u0627\u0646', deal:'\u0641\u0631\u0648\u0634', type:'\u062e\u0627\u0646\u0647', area:'\u0646\u06cc\u0627\u0648\u0631\u0627\u0646\u060c \u062a\u0647\u0631\u0627\u0646', price:38500, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:280, beds:3, phone:'021-22000002', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0646\u06cc\u0627\u0648\u0631\u0627\u0646\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u062c\u0645\u0627\u0631\u0627\u0646', desc:'\u062e\u0627\u0646\u0647 \u0628\u0627\u063a \u0622\u0631\u0627\u0645 \u0628\u0627 \u0645\u0639\u0645\u0627\u0631\u06cc \u06a9\u0644\u0627\u0633\u06cc\u06a9 \u0648 \u0641\u0636\u0627\u06cc \u0633\u0628\u0632 \u062e\u0635\u0648\u0635\u06cc.', photos:[DEMO[1],INTERIORS[1],INTERIORS[0],INTERIORS[2]], video:''},
+    {id:'d3', name:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646 \u0644\u0648\u06a9\u0633 \u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f', deal:'\u0641\u0631\u0648\u0634', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f\u060c \u062a\u0647\u0631\u0627\u0646', price:18200, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:165, beds:3, phone:'021-22000003', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f\u060c \u0628\u0644\u0648\u0627\u0631 \u062f\u0631\u06cc\u0627', desc:'\u0648\u0627\u062d\u062f \u0646\u0648\u0633\u0627\u0632 \u0628\u0627 \u067e\u0644\u0627\u0646 \u06a9\u0627\u0631\u0628\u0631\u062f\u06cc \u0648 \u0686\u0634\u0645\u200c\u0627\u0646\u062f\u0627\u0632 \u0634\u0647\u0631\u06cc.', photos:[DEMO[2],INTERIORS[2],INTERIORS[0]], video:''},
+    {id:'d4', name:'\u067e\u0646\u062a\u200c\u0647\u0627\u0648\u0633 \u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647', deal:'\u0627\u062c\u0627\u0631\u0647', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:250, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 / \u0645\u0627\u0647', size:210, beds:3, phone:'021-22000004', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0648\u0644\u06cc\u200c\u0639\u0635\u0631', desc:'\u067e\u0646\u062a\u200c\u0647\u0627\u0648\u0633 \u0645\u0628\u0644\u0647 \u0628\u0627 \u062a\u0631\u0627\u0633 \u0628\u0632\u0631\u06af \u0648 \u0648\u06cc\u0648 \u0628\u0627\u0632.', photos:[DEMO[3],INTERIORS[0],INTERIORS[2]], video:''},
+    {id:'d5', name:'\u0633\u0648\u0626\u06cc\u062a \u062f\u0646\u062c \u0648\u0646\u06a9', deal:'\u0631\u0647\u0646 \u0648 \u0627\u062c\u0627\u0631\u0647', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0648\u0646\u06a9\u060c \u062a\u0647\u0631\u0627\u0646', price:850, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u0631\u0647\u0646', size:75, beds:1, phone:'021-22000005', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0648\u0646\u06a9\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0628\u0631\u0627\u0632\u06cc\u0644', desc:'\u0633\u0648\u0626\u06cc\u062a \u0634\u06cc\u06a9 \u0646\u0632\u062f\u06cc\u06a9 \u0645\u062a\u0631\u0648 \u0648 \u0645\u0631\u0627\u06a9\u0632 \u062e\u0631\u06cc\u062f.', photos:[DEMO[4],INTERIORS[1]], video:''},
+    {id:'d6', name:'\u0628\u0631\u062c \u0622\u0633\u0645\u0627\u0646 \u0641\u0631\u0645\u0627\u0646\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0641\u0631\u0645\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:32000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:240, beds:3, phone:'021-22000006', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0641\u0631\u0645\u0627\u0646\u06cc\u0647\u060c \u0645\u0631\u06a9\u0632 \u0628\u0631\u062c\u200c\u0647\u0627', desc:'\u0628\u0631\u062c \u0645\u062f\u0631\u0646 \u0628\u0627 \u0627\u0645\u0646\u06cc\u062a \u0648 \u0627\u0645\u06a9\u0627\u0646\u0627\u062a \u06a9\u0627\u0645\u0644.', photos:[DEMO[5],INTERIORS[2],INTERIORS[1]], video:''},
+    {id:'d7', name:'\u0639\u0645\u0627\u0631\u062a \u06a9\u0644\u0627\u0633\u06cc\u06a9 \u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u062e\u0627\u0646\u0647', area:'\u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:58000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:420, beds:5, phone:'021-22000007', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u067e\u0648\u0631\u0627\u0628\u0631\u0627\u0647\u06cc\u0645\u06cc', desc:'\u0639\u0645\u0627\u0631\u062a \u0641\u0627\u062e\u0631 \u0628\u0627 \u0645\u0639\u0645\u0627\u0631\u06cc \u0686\u0634\u0645\u200c\u0646\u0648\u0627\u0632.', photos:[DEMO[6],INTERIORS[0],INTERIORS[1],INTERIORS[2]], video:''},
+    {id:'d8', name:'\u0648\u0627\u062d\u062f \u0645\u0628\u0644\u0647 \u0634\u0647\u0631\u06a9 \u063a\u0631\u0628', deal:'\u0627\u062c\u0627\u0631\u0647', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0634\u0647\u0631\u06a9 \u063a\u0631\u0628\u060c \u062a\u0647\u0631\u0627\u0646', price:180, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 / \u0645\u0627\u0647', size:130, beds:2, phone:'021-22000008', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0634\u0647\u0631\u06a9 \u063a\u0631\u0628\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0627\u06cc\u0631\u0627\u0646\u200c\u0632\u0645\u06cc\u0646', desc:'\u0648\u0627\u062d\u062f \u0645\u0628\u0644\u0647 \u0648 \u062a\u0645\u06cc\u0632\u060c \u062a\u062d\u0648\u06cc\u0644 \u0641\u0648\u0631\u06cc.', photos:[DEMO[7],INTERIORS[2]], video:''}
+  ];
+
+  const STORAGE = 'krung_realestate_props_v1';
+  const AUTH_KEY = 'krung_admin_auth_v1';
+  const SESSION_KEY = 'krung_admin_session_v1';
+  const SHARED_DATA_URL = './properties.json';
+  const SEEDED_KEY = 'krung_catalog_seeded_v1';
+  const BACKEND_CFG_KEY = 'krung_backend_cfg_v1';
+  const BACKEND_CONFIG_URL = './backend-config.json';
+  let userProps = [];
+  let filter = { deal:'', type:'', budget:60000, area:'' };
+  let activeSlide = 0, sliding = false, autoTimer = null;
+  let detailKey = null;
+  let liked = new Set();
+  let pendingPhotos = [];
+  let pendingVideo = '';
+  let isAdmin = false;
+  let sharedDataAvailable = false;
+  let backendReady = false;
+  let backendSaving = false;
+
+  function defaultBackendCfg(){ return { url:'', key:'', table:'properties', rowId:'main' }; }
+  function loadBackendCfg(){
+    try{
+      const raw = JSON.parse(localStorage.getItem(BACKEND_CFG_KEY) || 'null');
+      if(raw && typeof raw === 'object'){
+        return {
+          url: String(raw.url||'').trim(),
+          key: String(raw.key||'').trim(),
+          table: String(raw.table||'properties').trim() || 'properties',
+          rowId: String(raw.rowId||'main').trim() || 'main'
+        };
+      }
+    }catch{}
+    return defaultBackendCfg();
+  }
+  function saveBackendCfg(cfg){ localStorage.setItem(BACKEND_CFG_KEY, JSON.stringify(cfg)); }
+  function getBackendCfg(){ return loadBackendCfg(); }
+  function hasBackendCfg(){ const c=getBackendCfg(); return !!(c.url && c.key && c.table && c.rowId) && !isPlaceholderBackendCfg(c); }
+  function isPlaceholderBackendCfg(cfg){
+    if(!cfg) return true;
+    const url = String(cfg.url||'');
+    const key = String(cfg.key||'');
+    if(!url || !key) return true;
+    if(url.includes('YOUR_PROJECT') || url.includes('YOUR-PROJECT')) return true;
+    if(key.includes('YOUR_SUPABASE') || key.includes('YOUR-ANON') || key === 'YOUR_SUPABASE_ANON_KEY') return true;
+    return false;
+  }
+  async function loadBackendConfigFile(){
+    try{
+      const res = await fetch(BACKEND_CONFIG_URL + '?v=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) return null;
+      const data = await res.json();
+      if(!data || typeof data !== 'object') return null;
+      const cfg = {
+        url: String(data.url||'').trim(),
+        key: String(data.key||data.anonKey||'').trim(),
+        table: String(data.table||'properties').trim() || 'properties',
+        rowId: String(data.rowId||data.row_id||'main').trim() || 'main'
+      };
+      if(cfg.url && cfg.key && !isPlaceholderBackendCfg(cfg)) return cfg;
+      return null;
+    }catch(e){
+      return null;
+    }
+  }
+  async function ensureBackendCfg(){
+    const current = getBackendCfg();
+    if(hasBackendCfg() && !isPlaceholderBackendCfg(current)) return current;
+    const fileCfg = await loadBackendConfigFile();
+    if(fileCfg){
+      saveBackendCfg(fileCfg);
+      fillBackendForm();
+      setBackendNote('خطای بک‌اند: ' + (e.message||e));
+      return fileCfg;
+    }
+    // ignore placeholder config saved locally
+    if(isPlaceholderBackendCfg(current) && (current.url || current.key)){
+      return defaultBackendCfg();
+    }
+    return current;
+  }
+  function setBackendNote(msg){ const n=$('#backendNote'); if(n) n.textContent = msg; }
+  function backendHeaders(cfg, extra){
+    return Object.assign({
+      'apikey': cfg.key,
+      'Authorization': 'Bearer ' + cfg.key,
+      'Content-Type': 'application/json'
+    }, extra||{});
+  }
+  function backendRowUrl(cfg){
+    const base = cfg.url.replace(/\/+$/,'');
+    return base + '/rest/v1/' + encodeURIComponent(cfg.table) + '?id=eq.' + encodeURIComponent(cfg.rowId) + '&select=data';
+  }
+  function backendInsertUrl(cfg){
+    const base = cfg.url.replace(/\/+$/,'');
+    return base + '/rest/v1/' + encodeURIComponent(cfg.table);
+  }
+  async function loadFromBackend(){
+    const cfg = getBackendCfg();
+    if(!hasBackendCfg()) return null;
+    try{
+      const res = await fetch(backendRowUrl(cfg), { headers: backendHeaders(cfg), cache:'no-store' });
+      if(!res.ok){
+        const t = await res.text().catch(()=> '');
+        throw new Error('HTTP '+res.status+' '+t.slice(0,120));
+      }
+      const rows = await res.json();
+      const row = Array.isArray(rows) ? rows[0] : null;
+      if(!row) return { missing:true, list:[] };
+      const list = Array.isArray(row.data) ? row.data : (Array.isArray(row.data?.properties) ? row.data.properties : []);
+      backendReady = true;
+      return { missing:false, list: normalizeProps(list) };
+    }catch(e){
+      setBackendNote('خطای اتصال به بک‌اند: ' + (e.message||e));
+      return null;
+    }
+  }
+  async function saveToBackend(list){
+    const cfg = getBackendCfg();
+    if(!hasBackendCfg()) return {ok:false, skipped:true};
+    const payload = { data: list, updated_at: new Date().toISOString() };
+    try{
+      backendSaving = true;
+      // try update existing row
+      const up = await fetch(backendRowUrl(cfg), {
+        method: 'PATCH',
+        headers: backendHeaders(cfg, { 'Prefer': 'return=representation' }),
+        body: JSON.stringify(payload)
+      });
+      if(!up.ok){
+        const t = await up.text().catch(()=> '');
+        throw new Error('HTTP '+up.status+' '+t.slice(0,160));
+      }
+      const updated = await up.json().catch(()=>[]);
+      if(Array.isArray(updated) && updated.length === 0){
+        // row didn't exist -> insert
+        const ins = await fetch(backendInsertUrl(cfg), {
+          method: 'POST',
+          headers: backendHeaders(cfg, { 'Prefer': 'return=representation' }),
+          body: JSON.stringify({ id: cfg.rowId, ...payload })
+        });
+        if(!ins.ok){
+          const t = await ins.text().catch(()=> '');
+          throw new Error('HTTP '+ins.status+' '+t.slice(0,160));
+        }
+      }
+      backendReady = true;
+      setBackendNote('ذخیره در بک‌اند مشترک انجام شد.');
+      return {ok:true};
+    }catch(e){
+      backendReady = false;
+      setBackendNote('خطای بک‌اند: ' + (e.message||e));
+      return {ok:false, error:e};
+    }finally{
+      backendSaving = false;
+    }
+  }
+
+  function defaultAuth(){ return { username:'admin', password:'1234' }; }
+  function loadAuth(){
+    try {
+      const raw = JSON.parse(localStorage.getItem(AUTH_KEY) || 'null');
+      if(raw && typeof raw.username === 'string' && typeof raw.password === 'string' && raw.username.trim() && raw.password) return { username: raw.username.trim(), password: raw.password };
+    } catch {}
+    return defaultAuth();
+  }
+  function saveAuth(auth){ localStorage.setItem(AUTH_KEY, JSON.stringify(auth)); }
+  function loadSession(){ isAdmin = localStorage.getItem(SESSION_KEY) === '1'; }
+  function setSession(v){ isAdmin = !!v; localStorage.setItem(SESSION_KEY, isAdmin ? '1' : '0'); applyAuthUI(); }
+  function getAuth(){ return loadAuth(); }
+
+  function normalizeProp(p, fallbackId){
+    if(!p || typeof p !== 'object') return null;
+    return {
+      id: String(p.id || fallbackId || ('p_' + Math.random().toString(36).slice(2,10))),
+      name: String(p.name||'').trim(),
+      deal: String(p.deal||'\u0641\u0631\u0648\u0634'),
+      type: String(p.type||'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646'),
+      area: String(p.area||'').trim(),
+      price: Number(p.price||0),
+      unit: String(p.unit||''),
+      size: Number(p.size||0),
+      beds: Number(p.beds||0),
+      phone: String(p.phone||'').trim(),
+      address: String(p.address||'').trim(),
+      desc: String(p.desc||'').trim(),
+      photos: Array.isArray(p.photos) ? p.photos.filter(Boolean).map(String) : [],
+      video: String(p.video||''),
+      createdAt: Number(p.createdAt||Date.now())
+    };
+  }
+  function normalizeProps(list){
+    if(!Array.isArray(list)) return [];
+    return list.map((p,i)=>normalizeProp(p, 'p_'+i)).filter(p=>p && p.name);
+  }
+
+  function loadLocalProps(){
+    try { userProps = normalizeProps(JSON.parse(localStorage.getItem(STORAGE) || '[]') || []); }
+    catch { userProps = []; }
+  }
+  function saveLocalProps(){
+    try { localStorage.setItem(STORAGE, JSON.stringify(userProps)); return true; }
+    catch(e){ setNote('\u0630\u062e\u06cc\u0631\u0647 \u0645\u062d\u0644\u06cc \u0627\u0646\u062c\u0627\u0645 \u0646\u0634\u062f: \u062d\u062c\u0645 \u0641\u0627\u06cc\u0644\u200c\u0647\u0627 \u0632\u06cc\u0627\u062f \u0627\u0633\u062a. \u0639\u06a9\u0633 \u06a9\u0645\u200c\u062a\u0631 \u06cc\u0627 \u0648\u06cc\u062f\u06cc\u0648\u06cc \u06a9\u0648\u0686\u06a9\u200c\u062a\u0631 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0646\u06cc\u062f.'); return false; }
+  }
+  async function loadSharedProps(){
+    try{
+      const res = await fetch(SHARED_DATA_URL + '?v=' + Date.now(), {cache:'no-store'});
+      if(!res.ok) return null;
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : (Array.isArray(data?.properties) ? data.properties : null);
+      if(!list) return null;
+      sharedDataAvailable = true;
+      return normalizeProps(list);
+    }catch(e){
+      return null;
+    }
+  }
+  async function loadProps(){
+    await ensureBackendCfg();
+    // 1) Shared backend (Supabase) = primary source for all users
+    const remote = await loadFromBackend();
+    if(remote){
+      if(remote.missing){
+        // table/row exists access but no row yet -> seed from shared json/local/defaults
+        const shared = await loadSharedProps();
+        loadLocalProps();
+        const base = (shared && shared.length) ? shared : (userProps.length ? userProps : normalizeProps(DEFAULTS));
+        userProps = base;
+        try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
+        setBackendNote('خطای بک‌اند: ' + (e.message||e));
+        } else {
+          userProps = remote.list;
+        try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
+        setBackendNote('خطای بک‌اند: ' + (e.message||e));
+      }
+      return;
+    }
+
+    // 2) Shared JSON file (static hosting fallback)
+    const shared = await loadSharedProps();
+    if(shared !== null){
+      userProps = shared;
+      try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
+      return;
+    }
+
+    // 3) Local fallback
+    loadLocalProps();
+    const seeded = localStorage.getItem(SEEDED_KEY) === '1';
+    if(!seeded){
+      const existingIds = new Set(userProps.map(p=>p.id));
+      const missingDefaults = normalizeProps(DEFAULTS).filter(p=>!existingIds.has(p.id));
+      if(missingDefaults.length) userProps = [...userProps, ...missingDefaults];
+      try{ localStorage.setItem(SEEDED_KEY,'1'); localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
+    }
+    if(!userProps.length){
+      userProps = normalizeProps(DEFAULTS);
+      try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
+    }
+  }
+  function exportPropertiesJSON(){
+    return JSON.stringify({ version: 1, updatedAt: new Date().toISOString(), properties: userProps }, null, 2);
+  }
+  function downloadPropertiesJSON(){
+    const blob = new Blob([exportPropertiesJSON()], {type:'application/json;charset=utf-8'});
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'properties.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(()=>URL.revokeObjectURL(a.href), 1000);
+    setPublishNote('\u0641\u0627\u06cc\u0644 properties.json \u062f\u0627\u0646\u0644\u0648\u062f \u0634\u062f. \u0627\u06cc\u0646 \u0641\u0627\u06cc\u0644 \u0631\u0627 \u062f\u0631 \u06a9\u0646\u0627\u0631 index.html \u062f\u0631 \u0647\u0627\u0633\u062a/GitHub \u062c\u0627\u06cc\u06af\u0632\u06cc\u0646 \u06a9\u0646\u06cc\u062f \u062a\u0627 \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u0628\u0631\u0627\u06cc \u0647\u0645\u0647 \u06a9\u0627\u0631\u0628\u0631\u0627\u0646 \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0634\u0648\u062f.');
+  }
+  function setPublishNote(msg){ const n=$('#publishNote'); if(n) n.textContent=msg; }
+  async function saveProps(){
+    const okLocal = saveLocalProps();
+    // always keep in-memory changes visible
+    renderManagerList(); renderCards();
+    if(hasBackendCfg()){
+      setPublishNote('در حال ذخیره در بک‌اند مشترک...');
+      const remote = await saveToBackend(userProps);
+      if(remote.ok){
+        setPublishNote('تغییرات در بک‌اند مشترک ذخیره شد و برای همه کاربران قابل مشاهده است.');
+        return true;
+      }
+      // backend failed: local fallback already saved
+      if(okLocal){
+        setPublishNote('ذخیره در بک‌اند ناموفق بود؛ تغییرات فعلاً محلی ذخیره شدند. تنظیمات بک‌اند را بررسی کنید.');
+      } else {
+        setPublishNote('ذخیره در بک‌اند و ذخیره محلی هر دو ناموفق بودند.');
+      }
+      return false;
+    }
+    if(okLocal){
+      setPublishNote('تغییرات محلی ذخیره شد. برای نمایش برای همه کاربران، بک‌اند را تنظیم کنید یا فایل properties.json را منتشر کنید.');
+    } else {
+      setPublishNote('ذخیره محلی ناموفق بود (حجم زیاد).');
+    }
+    return okLocal;
+  }
+  function setNote(msg){ const n=$('#formNote'); if(n) n.textContent=msg; }
+  function allProps(){ return userProps; }
+  function getProp(key){ return allProps().find(p => p.id === key); }
+  function fmtPrice(p){ return faNum(String(Number(p||0))); }
+  function unitForDeal(deal){
+    if(deal==='\u0627\u062c\u0627\u0631\u0647') return '\u0645\u06cc\u0644\u06cc\u0648\u0646 / \u0645\u0627\u0647';
+    if(deal==='\u0631\u0647\u0646' || deal==='\u0631\u0647\u0646 \u0648 \u0627\u062c\u0627\u0631\u0647') return '\u0645\u06cc\u0644\u06cc\u0648\u0646 \u0631\u0647\u0646';
+    return '\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646';
+  }
+
+  // hero
+  const slideStack = $('#slideStack');
+  const thumbsHost = $('#thumbs');
+  const mist = $('#mist');
+  const rail = $('#rail');
+
+  function buildHero(){
+    slideStack.innerHTML = SLIDES.map((s,i)=>`
+      <div class="slide ${i===0?'current':''}" data-slide="${i}">
+        <div class="slide-photo" style="background-image:url('${s.photo}');background-position:${s.pos}"></div>
+        <div class="slide-tint"></div>
+        <div class="slide-title">
+          ${s.title.map(line=>`<span class="line"><span>${esc(line)}</span></span>`).join('')}
+          <p class="slide-sub">${esc(s.sub)}</p>
+        </div>
+      </div>`).join('');
+    const order = [2,1,0];
+    thumbsHost.innerHTML = order.map(si=>`
+      <button type="button" class="thumb" data-thumb="${si}" aria-label="slide ${si+1}">
+        <span class="thumb-face" style="background-image:url('${SLIDES[si].thumb}')"></span>
+      </button>`).join('');
+    layoutRail();
+    updateCaption(0);
+    requestAnimationFrame(()=> rail.classList.add('ready','caption-ready'));
+  }
+
+  function layoutRail(){
+    const w = window.innerWidth, h = $('#hero').clientHeight;
+    const order = [2,1,0];
+    const sizes = order.map(si => si===activeSlide ? Math.max(96, Math.min(170, w*0.11)) : Math.max(48, Math.min(86, w*0.054)));
+    const gap = Math.max(10, w*0.01);
+    let y = 74 + h*0.11;
+    const thumbs = $$('.thumb', thumbsHost);
+    thumbs.forEach((el, idx)=>{
+      const si = order[idx];
+      const size = sizes[idx];
+      el.style.width = size+'px'; el.style.height = size+'px';
+      el.style.left = (w*0.87 - size/2) + 'px';
+      el.style.top = y + 'px';
+      el.classList.toggle('active', si===activeSlide);
+      y += size + gap;
+    });
+    const ai = order.indexOf(activeSlide);
+    const active = thumbs[ai];
+    if(!active) return;
+    const ar = active.getBoundingClientRect();
+    const hr = $('#hero').getBoundingClientRect();
+    const cx = ar.left - hr.left + ar.width/2;
+    const cy = ar.top - hr.top + ar.height/2;
+    const r1 = ar.width/2 + Math.max(20, w*0.05);
+    const r2 = ar.width/2 + Math.max(54, w*0.105);
+    const ringInner = $('#ringInner'), ringOuter = $('#ringOuter');
+    ringInner.style.width = ringInner.style.height = (r1*2)+'px';
+    ringInner.style.left = (cx-r1)+'px'; ringInner.style.top = (cy-r1)+'px';
+    ringOuter.style.width = ringOuter.style.height = (r2*2)+'px';
+    ringOuter.style.left = (cx-r2)+'px'; ringOuter.style.top = (cy-r2)+'px';
+    const conn = $('#connector');
+    // connector positioned in second block below (after capRight calc)
+
+    const cap = $('#caption');
+    const title = document.querySelector('.slide.current .slide-title');
+    const tRect = title ? title.getBoundingClientRect() : null;
+    const connW2 = Math.max(56, w*0.055);
+    conn.style.width = connW2+'px';
+    conn.style.left = (cx - r2 - connW2 - 10) + 'px';
+    conn.style.top = (cy-1.5)+'px';
+    // place caption to the left of outer ring/connector with safe gap
+    const capRight = Math.max(20, w - (cx - r2 - connW2 - 78));
+    cap.style.right = capRight + 'px';
+    cap.style.top = cy + 'px';
+    cap.style.display = '';
+    conn.style.display = '';
+    // hide only when truly colliding with title or on very small screens
+    const capLeftEdge = w - capRight - Math.min(260, w*0.28);
+    const titleLeft = tRect ? tRect.left : 9999;
+    const overlapsTitle = tRect && capLeftEdge > (titleLeft - 16) && cap.style.display !== 'none';
+    if (w < 980 || overlapsTitle) {
+      cap.style.display = 'none';
+      conn.style.display = 'none';
+    }
+  }
+
+  function updateCaption(i){
+    $('#capTitle').textContent = SLIDES[i].capTitle;
+    $('#capDesc').textContent = SLIDES[i].capDesc;
+  }
+
+  function goToSlide(next){
+    if (sliding || next === activeSlide) return;
+    sliding = true;
+    const prev = activeSlide;
+    const slides = $$('.slide', slideStack);
+    const prevEl = slides[prev];
+    const nextEl = slides[next];
+    nextEl.classList.add('incoming');
+    nextEl.style.visibility = 'visible';
+    nextEl.style.zIndex = 4;
+    prevEl.style.zIndex = 2;
+    rail.classList.add('changing');
+    const dur = 1200, start = performance.now();
+    mist.style.display='block';
+    function frame(t){
+      const p = Math.min(1, (t-start)/dur);
+      const e = p<.5 ? 4*p*p*p : 1 - Math.pow(-2*p+2,3)/2;
+      const pos = 100 - e*135;
+      const soft = 35;
+      const mask = `linear-gradient(90deg, rgba(0,0,0,1) 0%, rgba(0,0,0,1) ${Math.max(0,pos-soft)}%, rgba(0,0,0,0) ${pos}%, rgba(0,0,0,0) 100%)`;
+      nextEl.style.webkitMaskImage = mask;
+      nextEl.style.maskImage = mask;
+      mist.style.left = `calc(${Math.max(0,pos-soft/2)}% - 17vw)`;
+      mist.style.opacity = String(Math.sin(p*Math.PI)*0.85);
+      nextEl.querySelector('.slide-photo').style.transform = `scale(${1.12 - e*0.08}) translateX(${(1-e)*2}%)`;
+      prevEl.querySelector('.slide-photo').style.transform = `scale(${1.04 + e*0.05}) translateX(${-e*2}%)`;
+      if(p < 1){ requestAnimationFrame(frame); }
+      else {
+        prevEl.classList.remove('current');
+        prevEl.style.visibility='hidden'; prevEl.style.zIndex='';
+        prevEl.style.webkitMaskImage=''; prevEl.style.maskImage='';
+        prevEl.querySelector('.slide-photo').style.transform='scale(1.04)';
+        nextEl.classList.remove('incoming'); nextEl.classList.add('current');
+        nextEl.style.zIndex=''; nextEl.style.webkitMaskImage=''; nextEl.style.maskImage='';
+        nextEl.querySelector('.slide-photo').style.transform='scale(1.04)';
+        activeSlide = next; updateCaption(next); layoutRail();
+        rail.classList.remove('changing');
+        void $('#capTitle').offsetWidth; rail.classList.add('caption-ready');
+        mist.style.display='none'; mist.style.opacity='0'; sliding = false;
+      }
+    }
+    requestAnimationFrame(frame);
+  }
+  function startAuto(){ stopAuto(); autoTimer = setInterval(()=>{ goToSlide((activeSlide+1)%SLIDES.length); }, 5200); }
+  function stopAuto(){ if(autoTimer) clearInterval(autoTimer); autoTimer=null; }
+  thumbsHost.addEventListener('click', (e)=>{
+    const t = e.target.closest('[data-thumb]');
+    if(!t) return;
+    goToSlide(Number(t.dataset.thumb));
+    startAuto();
+  });
+
+  // cards
+  function matchFilter(p){
+    if(filter.deal && p.deal !== filter.deal) return false;
+    if(filter.type && p.type !== filter.type) return false;
+    const price = Number(p.price||0);
+    if(filter.budget && filter.budget < 60000 && price > filter.budget) return false;
+    return true;
+  }
+  function cardHTML(p, delay=0){
+    const img = (p.photos && p.photos[0]) || DEMO[0];
+    const likedOn = liked.has(p.id);
+    return `
+    <article class="card" data-id="${esc(p.id)}" style="transition-delay:${delay}ms">
+      <div class="card-img" style="background-image:url('${img}')"></div>
+      <div class="card-shade"></div>
+      <div class="card-price">${fmtPrice(p.price)}<span>${esc(p.unit||unitForDeal(p.deal))}</span></div>
+      <div class="card-deal">${esc(p.deal||'')}</div>
+      <button class="heart-btn ${likedOn?'liked':''}" data-like="${esc(p.id)}" aria-label="save">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>
+      </button>
+      <div class="card-info">
+        <h3>${esc(p.name)}</h3>
+        <div class="card-loc"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg><span>${esc(p.area||'')}</span></div>
+        <div class="card-meta">${p.size ? `<span>${faNum(p.size)} m</span>` : ''}${p.beds ? `<span>${faNum(p.beds)} \u062e\u0648\u0627\u0628</span>` : ''}${p.type ? `<span>${esc(p.type)}</span>` : ''}</div>
+      </div>
+    </article>`;
+  }
+  function observeCards(root){
+    const obs = new IntersectionObserver((entries)=>{
+      entries.forEach(en=>{ if(en.isIntersecting){ en.target.classList.add('revealed'); obs.unobserve(en.target);} });
+    }, {threshold:.12});
+    $$('.card:not(.revealed)', root).forEach(c=>obs.observe(c));
+  }
+  function renderCards(){
+    const grid = $('#cardsGrid');
+    const items = allProps().filter(matchFilter);
+    grid.innerHTML = items.length ? items.map((p,i)=>cardHTML(p, (i%4)*70)).join('') : `<div class="empty" style="grid-column:1/-1">\u0645\u0644\u06a9\u06cc \u0628\u0627 \u0627\u06cc\u0646 \u0641\u06cc\u0644\u062a\u0631 \u067e\u06cc\u062f\u0627 \u0646\u0634\u062f.</div>`;
+    observeCards(grid);
+  }
+
+  // detail
+  const detail = $('#detail');
+  function openDetail(key, sourceRect){
+    const p = getProp(key);
+    if(!p) return;
+    detailKey = key;
+    $('#crumb').innerHTML = `<a href="#" id="crumbHome">\u062e\u0627\u0646\u0647</a> / <span>${esc(p.deal||'\u0645\u0644\u06a9')}</span> / <span>${esc(p.name||'')}</span>`;
+    $('#detailName').textContent = p.name || '';
+    $('#detailLoc').textContent = p.area || '';
+    $('#detailDesc').textContent = p.desc || '\u062a\u0648\u0636\u06cc\u062d\u0627\u062a\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.';
+    $('#detailPrice').textContent = fmtPrice(p.price);
+    $('#detailUnit').textContent = p.unit || unitForDeal(p.deal);
+    $('#detailDeal').textContent = p.deal || '?';
+    $('#detailType').textContent = p.type || '?';
+    $('#detailSize').textContent = p.size ? faNum(p.size) + ' \u0645\u062a\u0631' : '?';
+    $('#detailBeds').textContent = p.beds ? faNum(p.beds) + ' \u062e\u0648\u0627\u0628' : '?';
+    // admin-only info
+    let extra = document.getElementById('detailAdminExtra');
+    if(!extra){
+      extra = document.createElement('div');
+      extra.id = 'detailAdminExtra';
+      extra.className = 'info-grid';
+      extra.style.marginTop = '10px';
+      extra.innerHTML = `
+        <div class="info-box" style="grid-column:1/-1"><small>\u0622\u062f\u0631\u0633 \u06a9\u0627\u0645\u0644 (\u0641\u0642\u0637 \u0645\u062f\u06cc\u0631)</small><b id="detailAddress"></b></div>
+        <div class="info-box" style="grid-column:1/-1"><small>\u0634\u0645\u0627\u0631\u0647 \u062a\u0645\u0627\u0633 \u0645\u0627\u0644\u06a9 (\u0641\u0642\u0637 \u0645\u062f\u06cc\u0631)</small><b id="detailOwnerPhone"></b></div>`;
+      document.querySelector('.info-card .info-grid').after(extra);
+    }
+    extra.style.display = isAdmin ? '' : 'none';
+    const addr = document.getElementById('detailAddress');
+    const own = document.getElementById('detailOwnerPhone');
+    if(addr) addr.textContent = isAdmin ? (p.address || '?') : '';
+    if(own) own.textContent = isAdmin ? (p.phone || '?') : '';
+    const photos = (p.photos && p.photos.length ? p.photos : [DEMO[0]]);
+    $('#detailImg').src = photos[0];
+    const thumbs = $('#detailThumbs');
+    const gallery = photos.slice(1,4).length ? photos.slice(1,4) : INTERIORS;
+    thumbs.innerHTML = gallery.slice(0,3).map((src,i)=>{
+      const last = i===2 && photos.length>4;
+      return `<div class="interior ${last?'more':''}" data-photo="${esc(src)}" style="background-image:url('${src}')">${last?`<span>+${faNum(photos.length-3)}</span>`:''}</div>`;
+    }).join('');
+    const vWrap = $('#detailVideoWrap');
+    if(p.video){ vWrap.style.display='block'; vWrap.innerHTML = `<video controls playsinline preload="metadata" src="${p.video}"></video>`; }
+    else { vWrap.style.display='none'; vWrap.innerHTML=''; }
+    syncDetailHeart();
+    renderSimilar(p);
+    detail.classList.add('open');
+    detail.setAttribute('aria-hidden','false');
+    document.body.classList.add('modal-open');
+    detail.scrollTop = 0;
+    animateOpen(sourceRect);
+  }
+  function closeDetail(){
+    detail.classList.remove('open');
+    detail.setAttribute('aria-hidden','true');
+    document.body.classList.remove('modal-open');
+    const addr = document.getElementById('detailAddress');
+    const own = document.getElementById('detailOwnerPhone');
+    if(!isAdmin){ if(addr) addr.textContent=''; if(own) own.textContent=''; }
+  }
+  function animateOpen(sourceRect){
+    const target = $('#detailPhoto').getBoundingClientRect();
+    if(!sourceRect || !target.width) return;
+    const ghost = document.createElement('div');
+    ghost.className = 'flight';
+    ghost.style.left = sourceRect.left+'px';
+    ghost.style.top = sourceRect.top+'px';
+    ghost.style.width = sourceRect.width+'px';
+    ghost.style.height = sourceRect.height+'px';
+    ghost.style.backgroundImage = `url('${$('#detailImg').src}')`;
+    document.body.appendChild(ghost);
+    const dur = 650, start = performance.now();
+    (function step(t){
+      const p = Math.min(1, (t-start)/dur);
+      const e = 1 - Math.pow(1-p, 4);
+      ghost.style.left = (sourceRect.left + (target.left-sourceRect.left)*e) + 'px';
+      ghost.style.top = (sourceRect.top + (target.top-sourceRect.top)*e) + 'px';
+      ghost.style.width = (sourceRect.width + (target.width-sourceRect.width)*e) + 'px';
+      ghost.style.height = (sourceRect.height + (target.height-sourceRect.height)*e) + 'px';
+      ghost.style.borderRadius = (16 - 4*e) + 'px';
+      if(p<1) requestAnimationFrame(step); else ghost.remove();
+    })(start);
+  }
+  function renderSimilar(current){
+    const items = allProps().filter(p=>p.id!==current.id && (p.deal===current.deal || p.type===current.type)).slice(0,4);
+    const grid = $('#similarGrid');
+    grid.innerHTML = items.map((p,i)=>cardHTML(p,i*60)).join('');
+    observeCards(grid);
+  }
+  function syncDetailHeart(){
+    const btn = $('#detailHeart');
+    if(!btn || !detailKey) return;
+    btn.classList.toggle('liked', liked.has(detailKey));
+  }
+
+  document.addEventListener('click', (e)=>{
+    const likeBtn = e.target.closest('[data-like]');
+    if(likeBtn){
+      e.preventDefault(); e.stopPropagation();
+      const id = likeBtn.dataset.like;
+      if(liked.has(id)) liked.delete(id); else liked.add(id);
+      syncDetailHeart(); renderCards();
+      if(detail.classList.contains('open') && detailKey){ const p=getProp(detailKey); if(p) renderSimilar(p); }
+      return;
+    }
+    const card = e.target.closest('.card[data-id]');
+    if(card && !e.target.closest('button')){
+      openDetail(card.dataset.id, card.getBoundingClientRect());
+      return;
+    }
+    const thumb = e.target.closest('.interior[data-photo]');
+    if(thumb && detail.classList.contains('open')){ $('#detailImg').src = thumb.dataset.photo; }
+    if(e.target.id === 'crumbHome' || e.target.closest('#crumbHome')){ e.preventDefault(); closeDetail(); }
+  });
+  $('#detailHeart').addEventListener('click', ()=>{
+    if(!detailKey) return;
+    if(liked.has(detailKey)) liked.delete(detailKey); else liked.add(detailKey);
+    syncDetailHeart(); renderCards();
+  });
+  $('#callBtn').addEventListener('click', ()=>{
+    const p = getProp(detailKey); if(!p) return;
+    if(isAdmin){
+      const phone = (p.phone||'').trim();
+      const tel = phone.replace(/[^\d+]/g,'');
+      if(tel) { window.location.href = 'tel:' + tel; return; }
+      alert('\u0634\u0645\u0627\u0631\u0647 \u062a\u0645\u0627\u0633 \u0645\u0627\u0644\u06a9 \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.');
+      return;
+    }
+    alert('\u0628\u0631\u0627\u06cc \u062f\u0631\u06cc\u0627\u0641\u062a \u0627\u0637\u0644\u0627\u0639\u0627\u062a \u062a\u0645\u0627\u0633 \u0648 \u0647\u0645\u0627\u0647\u0646\u06af\u06cc \u0628\u0627\u0632\u062f\u06cc\u062f\u060c \u0628\u0627 \u0645\u062f\u06cc\u0631 \u062a\u0645\u0627\u0633 \u0628\u06af\u06cc\u0631\u06cc\u062f. (\u0634\u0645\u0627\u0631\u0647 \u0645\u0627\u0644\u06a9 \u0641\u0642\u0637 \u0628\u0631\u0627\u06cc \u0645\u062f\u06cc\u0631 \u0642\u0627\u0628\u0644 \u0645\u0634\u0627\u0647\u062f\u0647 \u0627\u0633\u062a)');
+  });
+  document.addEventListener('keydown', (e)=>{ if(e.key==='Escape') closeDetail(); });
+  $('#logo').addEventListener('click', (e)=>{ e.preventDefault(); closeDetail(); window.scrollTo({top:0,behavior:'smooth'}); });
+
+  // search / filters
+  const dealPop = $('#dealPop');
+  const typePop = $('#typePop');
+  const budgetPop = $('#budgetPop');
+  function closePops(){ [dealPop,typePop,budgetPop].forEach(p=>p.classList.remove('show')); $$('.field').forEach(f=>f.classList.remove('active')); }
+  function openPop(name){
+    closePops();
+    const map = {deal:dealPop,type:typePop,budget:budgetPop};
+    if(map[name]){ map[name].classList.add('show'); $(`.field[data-field="${name}"]`).classList.add('active'); }
+  }
+  $$('.field').forEach(f=>{
+    f.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      const name = f.dataset.field;
+      if(name==='area'){ closePops(); return; }
+      const pop = {deal:dealPop,type:typePop,budget:budgetPop}[name];
+      if(pop && pop.classList.contains('show')) closePops(); else openPop(name);
+    });
+  });
+  document.addEventListener('click', (e)=>{ if(!e.target.closest('.search-wrap')) closePops(); });
+
+  dealPop.addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-deal]'); if(!b) return;
+    filter.deal = b.dataset.deal;
+    $$('.choice', dealPop).forEach(x=>x.classList.toggle('selected', x===b));
+    $('#subDeal').textContent = filter.deal || '\u0647\u0645\u0647 \u0645\u0639\u0627\u0645\u0644\u0627\u062a';
+    closePops(); renderCards();
+  });
+  typePop.addEventListener('click', (e)=>{
+    const b = e.target.closest('[data-ptype]'); if(!b) return;
+    filter.type = b.dataset.ptype;
+    $$('.choice', typePop).forEach(x=>x.classList.toggle('selected', x===b));
+    $('#subType').textContent = filter.type || '\u0647\u0645\u0647 \u0646\u0648\u0639\u200c\u0647\u0627';
+    closePops(); renderCards();
+  });
+  $('#budgetInput').addEventListener('input', (e)=>{
+    filter.budget = Number(e.target.value);
+    $('#budgetValue').textContent = fmtPrice(filter.budget);
+    $('#subBudget').textContent = filter.budget >= 60000 ? '\u0628\u062f\u0648\u0646 \u0645\u062d\u062f\u0648\u062f\u06cc\u062a' : '\u062a\u0627 ' + fmtPrice(filter.budget) + ' \u0645\u06cc\u0644\u06cc\u0648\u0646';
+    renderCards();
+  });
+
+  $('#searchForm').addEventListener('submit', (e)=>{
+    e.preventDefault(); closePops(); renderCards();
+    document.getElementById('stays').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+  $('#seeAllBtn').addEventListener('click', ()=>{
+    filter = {deal:'', type:'', budget:60000, area:''};
+    $('#subDeal').textContent='\u0647\u0645\u0647 \u0645\u0639\u0627\u0645\u0644\u0627\u062a';
+    $('#subType').textContent='\u0647\u0645\u0647 \u0646\u0648\u0639\u200c\u0647\u0627';
+    $('#subBudget').textContent='\u0628\u062f\u0648\u0646 \u0645\u062d\u062f\u0648\u062f\u06cc\u062a';
+    $('#budgetInput').value = 60000; $('#budgetValue').textContent = fmtPrice(60000);
+    $$('.choice', dealPop).forEach(x=>x.classList.toggle('selected', x.dataset.deal===''));
+    $$('.choice', typePop).forEach(x=>x.classList.toggle('selected', x.dataset.ptype===''));
+    renderCards();
+  });
+  $('#rentLink').addEventListener('click', (e)=>{
+    e.preventDefault();
+    filter.deal = '\u0627\u062c\u0627\u0631\u0647';
+    $('#subDeal').textContent = '\u0627\u062c\u0627\u0631\u0647';
+    $$('.choice', dealPop).forEach(x=>x.classList.toggle('selected', x.dataset.deal==='\u0627\u062c\u0627\u0631\u0647'));
+    renderCards();
+    document.getElementById('stays').scrollIntoView({behavior:'smooth', block:'start'});
+  });
+
+  // property manager
+  function readAsDataURL(file){
+    return new Promise((resolve, reject)=>{
+      const r = new FileReader();
+      r.onload = () => resolve(r.result);
+      r.onerror = () => reject(r.error);
+      r.readAsDataURL(file);
+    });
+  }
+  function loadImage(src){
+    return new Promise((resolve, reject)=>{ const img = new Image(); img.onload=()=>resolve(img); img.onerror=reject; img.src=src; });
+  }
+  async function compressImage(file, max=1280, quality=.78){
+    const data = await readAsDataURL(file);
+    try{
+      const img = await loadImage(data);
+      const scale = Math.min(1, max / Math.max(img.width, img.height));
+      const w = Math.round(img.width * scale), h = Math.round(img.height * scale);
+      const c = document.createElement('canvas'); c.width=w; c.height=h;
+      c.getContext('2d').drawImage(img,0,0,w,h);
+      return c.toDataURL('image/jpeg', quality);
+    }catch{ return data; }
+  }
+
+  function renderMediaPreview(){
+    const box = $('#mediaPreview');
+    if(!pendingPhotos.length && !pendingVideo){
+      box.innerHTML = '<span style="font-size:12px;color:#8a7f83">\u067e\u06cc\u0634\u200c\u0646\u0645\u0627\u06cc\u0634 \u0639\u06a9\u0633 \u0648 \u0648\u06cc\u062f\u06cc\u0648 \u0627\u06cc\u0646\u062c\u0627 \u0646\u0645\u0627\u06cc\u0634 \u062f\u0627\u062f\u0647 \u0645\u06cc\u200c\u0634\u0648\u062f.</span>';
+      return;
+    }
+    let html = '';
+    pendingPhotos.forEach((src, idx)=>{
+      html += `<div class="prev"><img src="${src}" alt=""><button type="button" class="prev-x" data-rm-photo="${idx}" aria-label="remove">?</button></div>`;
+    });
+    if(pendingVideo){
+      html += `<div class="prev" style="width:160px"><video src="${pendingVideo}" muted></video><button type="button" class="prev-x" data-rm-video="1" aria-label="remove">?</button></div>`;
+    }
+    box.innerHTML = html;
+  }
+
+  $('#mediaPreview').addEventListener('click', (e)=>{
+    const rp = e.target.closest('[data-rm-photo]');
+    if(rp){ pendingPhotos.splice(Number(rp.dataset.rmPhoto),1); renderMediaPreview(); return; }
+    if(e.target.closest('[data-rm-video]')){ pendingVideo=''; $('#propVideo').value=''; renderMediaPreview(); }
+  });
+
+  $('#propPhotos').addEventListener('change', async (e)=>{
+    const files = Array.from(e.target.files||[]).slice(0, 8);
+    for(const f of files){ pendingPhotos.push(await compressImage(f)); }
+    e.target.value=''; renderMediaPreview();
+    if($('#propId').value) setNote('\u0639\u06a9\u0633\u200c\u0647\u0627\u06cc \u062c\u062f\u06cc\u062f \u0627\u0636\u0627\u0641\u0647 \u0634\u062f\u0646\u062f. \u0628\u0631\u0627\u06cc \u0627\u0639\u0645\u0627\u0644 \u0646\u0647\u0627\u06cc\u06cc \u00ab\u0630\u062e\u06cc\u0631\u0647 \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a\u00bb \u0631\u0627 \u0628\u0632\u0646\u06cc\u062f.');
+  });
+
+  $('#propVideo').addEventListener('change', async (e)=>{
+    const f = (e.target.files||[])[0]; if(!f) return;
+    if(f.size > 8*1024*1024){
+      setNote('\u0648\u06cc\u062f\u06cc\u0648 \u0628\u0632\u0631\u06af\u200c\u062a\u0631 \u0627\u0632 \u06f8 \u0645\u06af\u0627\u0628\u0627\u06cc\u062a \u0627\u0633\u062a. \u0641\u0627\u06cc\u0644 \u06a9\u0648\u0686\u06a9\u200c\u062a\u0631 \u0627\u0646\u062a\u062e\u0627\u0628 \u06a9\u0646\u06cc\u062f.');
+      e.target.value=''; return;
+    }
+    pendingVideo = await readAsDataURL(f); renderMediaPreview();
+    if($('#propId').value) setNote('\u0648\u06cc\u062f\u06cc\u0648 \u062c\u062f\u06cc\u062f \u0627\u0646\u062a\u062e\u0627\u0628 \u0634\u062f. \u0628\u0631\u0627\u06cc \u0627\u0639\u0645\u0627\u0644 \u0646\u0647\u0627\u06cc\u06cc \u00ab\u0630\u062e\u06cc\u0631\u0647 \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a\u00bb \u0631\u0627 \u0628\u0632\u0646\u06cc\u062f.');
+  });
+
+  function clearForm(){
+    $('#propertyForm').reset();
+    $('#propId').value='';
+    pendingPhotos=[]; pendingVideo='';
+    $('#saveBtn').textContent='\u0630\u062e\u06cc\u0631\u0647 \u0645\u0644\u06a9';
+    setNote('\u0639\u06a9\u0633\u200c\u0647\u0627 \u0628\u0631\u0627\u06cc \u0630\u062e\u06cc\u0631\u0647 \u0645\u062d\u0644\u06cc \u0641\u0634\u0631\u062f\u0647 \u0645\u06cc\u200c\u0634\u0648\u0646\u062f. \u0628\u0631\u0627\u06cc \u0648\u06cc\u062f\u06cc\u0648 \u0641\u0627\u06cc\u0644 \u06a9\u0648\u0686\u06a9\u200c\u062a\u0631 (\u062a\u0631\u062c\u06cc\u062d\u0627\u064b \u0632\u06cc\u0631 \u06f8 \u0645\u06af\u0627\u0628\u0627\u06cc\u062a) \u0645\u0646\u0627\u0633\u0628 \u0627\u0633\u062a.');
+    renderMediaPreview();
+  }
+  $('#resetBtn').addEventListener('click', clearForm);
+  function fillBackendForm(){
+    const c = getBackendCfg();
+    if($('#sbUrl')) $('#sbUrl').value = c.url || '';
+    if($('#sbKey')) $('#sbKey').value = c.key || '';
+    if($('#sbTable')) $('#sbTable').value = c.table || 'properties';
+    if($('#sbRowId')) $('#sbRowId').value = c.rowId || 'main';
+    if(hasBackendCfg()) setBackendNote('خطای بک‌اند: ' + (e.message||e));
+  }
+
+  $('#saveBackendBtn').addEventListener('click', async ()=>{
+    if(!isAdmin) return alert('فقط مدیر مجاز است.');
+    const cfg = {
+      url: ($('#sbUrl').value||'').trim(),
+      key: ($('#sbKey').value||'').trim(),
+      table: ($('#sbTable').value||'properties').trim() || 'properties',
+      rowId: ($('#sbRowId').value||'main').trim() || 'main'
+    };
+    saveBackendCfg(cfg);
+    fillBackendForm();
+    if(!hasBackendCfg()){
+      setBackendNote('تنظیمات ذخیره شد، اما URL یا Anon Key خالی است. (برای فعال شدن بک‌اند هر دو لازم است)');
+      return;
+    }
+    setBackendNote('تنظیمات بک‌اند ذخیره شد. در حال بررسی اتصال...');
+    const remote = await loadFromBackend();
+    if(remote){
+      if(remote.missing){
+        setBackendNote('اتصال برقرار است ولی رکوردی پیدا نشد. روی «ارسال داده‌های فعلی به بک‌اند» کلیک کنید.');
+      } else {
+        userProps = remote.list;
+        try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
+        renderManagerList(); renderCards();
+        setBackendNote('اتصال برقرار شد و داده‌ها از بک‌اند بارگذاری شد.');
+      }
+    }
+  });
+
+  $('#testBackendBtn').addEventListener('click', async ()=>{
+    if(!isAdmin) return alert('فقط مدیر مجاز است.');
+    const cfg = {
+      url: ($('#sbUrl').value||'').trim(),
+      key: ($('#sbKey').value||'').trim(),
+      table: ($('#sbTable').value||'properties').trim() || 'properties',
+      rowId: ($('#sbRowId').value||'main').trim() || 'main'
+    };
+    saveBackendCfg(cfg);
+    if(!hasBackendCfg()){ setBackendNote('ابتدا Supabase URL و Anon Key را وارد کنید.'); return; }
+    setBackendNote('در حال تست اتصال...');
+    const remote = await loadFromBackend();
+    if(remote){
+      setBackendNote(remote.missing
+        ? 'اتصال موفق بود اما رکوردی پیدا نشد. «ارسال داده‌های فعلی به بک‌اند» را بزنید.'
+        : 'اتصال موفق بود و داده‌ها از بک‌اند خوانده شد.');
+    }
+  });
+
+  $('#syncBackendBtn').addEventListener('click', async ()=>{
+    if(!isAdmin) return alert('فقط مدیر مجاز است.');
+    const cfg = {
+      url: ($('#sbUrl').value||'').trim(),
+      key: ($('#sbKey').value||'').trim(),
+      table: ($('#sbTable').value||'properties').trim() || 'properties',
+      rowId: ($('#sbRowId').value||'main').trim() || 'main'
+    };
+    saveBackendCfg(cfg);
+    if(!hasBackendCfg()){ setBackendNote('ابتدا Supabase URL و Anon Key را وارد کنید.'); return; }
+    setBackendNote('در حال ارسال داده‌ها به بک‌اند...');
+    const r = await saveToBackend(userProps);
+    if(r.ok){ setBackendNote('داده‌های فعلی با موفقیت در بک‌اند ذخیره شد.'); }
+  });
+
+  $('#exportPropsBtn').addEventListener('click', ()=>{
+    if(!isAdmin) return alert('\u0641\u0642\u0637 \u0645\u062f\u06cc\u0631 \u0645\u062c\u0627\u0632 \u0627\u0633\u062a.');
+    downloadPropertiesJSON();
+  });
+  $('#importPropsBtn').addEventListener('click', ()=>{
+    if(!isAdmin) return alert('\u0641\u0642\u0637 \u0645\u062f\u06cc\u0631 \u0645\u062c\u0627\u0632 \u0627\u0633\u062a.');
+    $('#importPropsInput').click();
+  });
+  $('#importPropsInput').addEventListener('change', async (e)=>{
+    const f = (e.target.files||[])[0];
+    e.target.value='';
+    if(!f) return;
+    try{
+      const text = await f.text();
+      const data = JSON.parse(text);
+      const list = Array.isArray(data) ? data : (Array.isArray(data?.properties) ? data.properties : null);
+      if(!list) throw new Error('bad format');
+      userProps = normalizeProps(list);
+      saveLocalProps();
+      renderManagerList(); renderCards();
+      if(hasBackendCfg()){
+        const r = await saveToBackend(userProps);
+        setPublishNote('وضعیت انتشار به‌روزرسانی شد.');
+      } else {
+        setPublishNote('\u0641\u0627\u06cc\u0644 properties.json \u0648\u0627\u0631\u062f \u0634\u062f. \u0628\u0631\u0627\u06cc \u0627\u0646\u062a\u0634\u0627\u0631 \u0646\u0647\u0627\u06cc\u06cc \u0627\u06cc\u0646 \u0641\u0627\u06cc\u0644 \u0631\u0627 \u06a9\u0646\u0627\u0631 index.html \u0631\u0648\u06cc \u0647\u0627\u0633\u062a \u0642\u0631\u0627\u0631 \u062f\u0647\u06cc\u062f.');
+      }
+      setNote('\u0644\u06cc\u0633\u062a \u0627\u0645\u0644\u0627\u06a9 \u0627\u0632 \u0641\u0627\u06cc\u0644 \u0648\u0627\u0631\u062f \u0634\u062f.');
+    }catch(err){
+      alert('\u0641\u0627\u06cc\u0644 JSON \u0646\u0627\u0645\u0639\u062a\u0628\u0631 \u0627\u0633\u062a.');
+    }
+  });
+
+  $('#propertyForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    if(!isAdmin){ setNote('\u0641\u0642\u0637 \u0645\u062f\u06cc\u0631 \u0645\u062c\u0627\u0632 \u0628\u0647 \u0630\u062e\u06cc\u0631\u0647 \u0645\u0644\u06a9 \u0627\u0633\u062a.'); return; }
+    const id = $('#propId').value || uid();
+    const existing = userProps.find(p=>p.id===id);
+    const prop = normalizeProp({
+      id,
+      name: $('#propTitle').value.trim(),
+      deal: $('#propDeal').value,
+      type: $('#propType').value,
+      area: $('#propArea').value.trim(),
+      price: Number($('#propPrice').value || 0),
+      unit: unitForDeal($('#propDeal').value),
+      size: Number($('#propSize').value || 0),
+      beds: Number($('#propBeds').value || 0),
+      phone: $('#propPhone').value.trim(),
+      address: $('#propAddress').value.trim(),
+      desc: $('#propDesc').value.trim(),
+      photos: pendingPhotos.length ? pendingPhotos.slice() : (existing?.photos || []),
+      video: pendingVideo || (existing?.video || ''),
+      createdAt: existing?.createdAt || Date.now()
+    }, id);
+    if(!prop.name || !prop.area){ setNote('\u0639\u0646\u0648\u0627\u0646 \u0648 \u0645\u0646\u0637\u0642\u0647 \u0631\u0627 \u0648\u0627\u0631\u062f \u06a9\u0646\u06cc\u062f.'); return; }
+    if(!prop.photos.length){ prop.photos = [DEMO[userProps.length % DEMO.length]]; }
+    const idx = userProps.findIndex(p=>p.id===id);
+    if(idx >= 0) userProps[idx]=prop; else userProps.unshift(prop);
+    const ok = await saveProps();
+    if(ok){
+      setNote((idx>=0 ? '\u0645\u0644\u06a9 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u0648\u06cc\u0631\u0627\u06cc\u0634 \u0634\u062f.' : '\u0645\u0644\u06a9 \u0628\u0627 \u0645\u0648\u0641\u0642\u06cc\u062a \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f.') + (hasBackendCfg() ? ' \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u0628\u0631\u0627\u06cc \u0647\u0645\u0647 \u06a9\u0627\u0631\u0628\u0631\u0627\u0646 \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f.' : ' \u0628\u0631\u0627\u06cc \u0627\u0646\u062a\u0634\u0627\u0631 \u0639\u0645\u0648\u0645\u06cc \u0628\u06a9\u200c\u0627\u0646\u062f \u0631\u0627 \u062a\u0646\u0638\u06cc\u0645 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0641\u0627\u06cc\u0644 properties.json \u0631\u0627 \u0645\u0646\u062a\u0634\u0631 \u06a9\u0646\u06cc\u062f.'));
+      clearForm();
+    } else {
+      setNote((idx>=0 ? '\u0648\u06cc\u0631\u0627\u06cc\u0634 \u0627\u0646\u062c\u0627\u0645 \u0634\u062f \u0627\u0645\u0627 \u0630\u062e\u06cc\u0631\u0647 \u0645\u0634\u062a\u0631\u06a9 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f.' : '\u0630\u062e\u06cc\u0631\u0647 \u0627\u0646\u062c\u0627\u0645 \u0634\u062f \u0627\u0645\u0627 \u0630\u062e\u06cc\u0631\u0647 \u0645\u0634\u062a\u0631\u06a9 \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f.') + ' \u0648\u0636\u0639\u06cc\u062a \u0631\u0627 \u062f\u0631 \u0628\u062e\u0634 \u0628\u06a9\u200c\u0627\u0646\u062f \u0628\u0628\u06cc\u0646\u06cc\u062f.');
+    }
+  });
+
+  function renderManagerList(){
+    const list = $('#managerList');
+    $('#propCount').textContent = faNum(userProps.length) + ' \u0645\u0644\u06a9';
+    if(!userProps.length){
+      list.innerHTML = '<div class="empty">\u0647\u0646\u0648\u0632 \u0645\u0644\u06a9\u06cc \u062b\u0628\u062a \u0646\u06a9\u0631\u062f\u0647\u200c\u0627\u06cc\u062f. \u0627\u0632 \u0641\u0631\u0645 \u06a9\u0646\u0627\u0631 \u0627\u0648\u0644\u06cc\u0646 \u0645\u0644\u06a9 \u0631\u0627 \u062b\u0628\u062a \u06a9\u0646\u06cc\u062f.</div>';
+      return;
+    }
+    list.innerHTML = userProps.map(p=>{
+      const cover = (p.photos && p.photos[0]) || '';
+      return `
+      <div class="prop-item">
+        <div class="prop-thumb">${cover ? `<img src="${cover}" alt="">` : ''}</div>
+        <div class="prop-meta">
+          <h4>${esc(p.name)}</h4>
+          <p>${esc(p.area||'')}</p>
+          <div class="badges">
+            <span class="badge deal">${esc(p.deal)}</span>
+            <span class="badge">${esc(p.type||'')}</span>
+            <span class="badge">${fmtPrice(p.price)} ${esc(p.unit||'')}</span>
+          </div>
+          <div class="private-note" style="margin-bottom:10px">
+            <div><b>\u0622\u062f\u0631\u0633 \u06a9\u0627\u0645\u0644:</b> ${esc(p.address||'?')}</div>
+            <div style="margin-top:4px"><b>\u0634\u0645\u0627\u0631\u0647 \u0645\u0627\u0644\u06a9:</b> ${esc(p.phone||'?')}</div>
+          </div>
+          <div class="prop-actions">
+            <button type="button" class="mini-btn" data-edit="${esc(p.id)}">\u0648\u06cc\u0631\u0627\u06cc\u0634</button>
+            <button type="button" class="mini-btn" data-edit-media="${esc(p.id)}">\u0648\u06cc\u0631\u0627\u06cc\u0634 \u0641\u0627\u06cc\u0644\u200c\u0647\u0627</button>
+            <button type="button" class="mini-btn danger" data-del="${esc(p.id)}">\u062d\u0630\u0641</button>
+          </div>
+        </div>
+      </div>`;
+    }).join('');
+  }
+
+  function loadPropertyIntoForm(p, focusMedia){
+    $('#propId').value = p.id;
+    $('#propTitle').value = p.name||'';
+    $('#propDeal').value = p.deal||'\u0641\u0631\u0648\u0634';
+    $('#propType').value = p.type||'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646';
+    $('#propArea').value = p.area||'';
+    $('#propPrice').value = p.price||'';
+    $('#propSize').value = p.size||'';
+    $('#propBeds').value = p.beds||'';
+    $('#propPhone').value = p.phone||'';
+    $('#propAddress').value = p.address||'';
+    $('#propDesc').value = p.desc||'';
+    pendingPhotos = (p.photos||[]).slice();
+    pendingVideo = p.video||'';
+    $('#saveBtn').textContent='\u0630\u062e\u06cc\u0631\u0647 \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a';
+    renderMediaPreview();
+    if(focusMedia){
+      setNote('\u062d\u0627\u0644\u062a \u0648\u06cc\u0631\u0627\u06cc\u0634 \u0641\u0627\u06cc\u0644\u200c\u0647\u0627 \u0641\u0639\u0627\u0644 \u0634\u062f. \u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u06cc\u062f \u0639\u06a9\u0633 \u062c\u062f\u06cc\u062f \u0627\u0636\u0627\u0641\u0647 \u06a9\u0646\u06cc\u062f\u060c \u0639\u06a9\u0633\u200c\u0647\u0627\u06cc \u0642\u0628\u0644\u06cc \u0631\u0627 \u062d\u0630\u0641 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0648\u06cc\u062f\u06cc\u0648 \u0631\u0627 \u062c\u0627\u06cc\u06af\u0632\u06cc\u0646 \u0646\u0645\u0627\u06cc\u06cc\u062f. \u062f\u0631 \u067e\u0627\u06cc\u0627\u0646 \u0631\u0648\u06cc \u00ab\u0630\u062e\u06cc\u0631\u0647 \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a\u00bb \u06a9\u0644\u06cc\u06a9 \u06a9\u0646\u06cc\u062f.');
+      const mediaBlock = document.getElementById('propPhotos');
+      mediaBlock.scrollIntoView({behavior:'smooth', block:'center'});
+      try{ mediaBlock.focus({preventScroll:true}); }catch(e){}
+      // Open file picker directly from the user click gesture when possible
+      try{ mediaBlock.click(); }catch(e){}
+    } else {
+      setNote('\u062f\u0631 \u062d\u0627\u0644 \u0648\u06cc\u0631\u0627\u06cc\u0634 \u0645\u0644\u06a9 \u0647\u0633\u062a\u06cc\u062f.');
+      document.getElementById('property-manager').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+  }
+
+  $('#managerList').addEventListener('click', async (e)=>{
+    const editMedia = e.target.closest('[data-edit-media]');
+    if(editMedia){
+      if(!isAdmin) return;
+      const p = userProps.find(x=>x.id===editMedia.dataset.editMedia);
+      if(!p) return;
+      loadPropertyIntoForm(p, true);
+      return;
+    }
+    const edit = e.target.closest('[data-edit]');
+    if(edit){
+      if(!isAdmin) return;
+      const p = userProps.find(x=>x.id===edit.dataset.edit);
+      if(!p) return;
+      loadPropertyIntoForm(p, false);
+      return;
+    }
+    const del = e.target.closest('[data-del]');
+    if(del){
+      if(!isAdmin) return;
+      if(!confirm('\u0627\u06cc\u0646 \u0645\u0644\u06a9 \u062d\u0630\u0641 \u0634\u0648\u062f\u061f')) return;
+      const deletedId = del.dataset.del;
+      userProps = userProps.filter(x=>x.id !== deletedId);
+      const ok = await saveProps();
+      if($('#propId').value === deletedId) clearForm();
+      setNote(ok
+        ? ('\u0645\u0644\u06a9 \u062d\u0630\u0641 \u0634\u062f.' + (hasBackendCfg() ? ' \u062a\u063a\u06cc\u06cc\u0631\u0627\u062a \u0628\u0631\u0627\u06cc \u0647\u0645\u0647 \u06a9\u0627\u0631\u0628\u0631\u0627\u0646 \u062f\u0631 \u0628\u06a9\u200c\u0627\u0646\u062f \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f.' : ' \u0628\u0631\u0627\u06cc \u0646\u0645\u0627\u06cc\u0634 \u0639\u0645\u0648\u0645\u06cc\u060c \u0628\u06a9\u200c\u0627\u0646\u062f \u0631\u0627 \u062a\u0646\u0638\u06cc\u0645 \u06a9\u0646\u06cc\u062f \u06cc\u0627 \u0641\u0627\u06cc\u0644 properties.json \u0631\u0627 \u0645\u0646\u062a\u0634\u0631 \u06a9\u0646\u06cc\u062f.'))
+        : '\u0645\u0644\u06a9 \u062d\u0630\u0641 \u0634\u062f \u0627\u0645\u0627 \u0630\u062e\u06cc\u0631\u0647 \u062f\u0631 \u0628\u06a9\u200c\u0627\u0646\u062f \u0646\u0627\u0645\u0648\u0641\u0642 \u0628\u0648\u062f. \u0648\u0636\u0639\u06cc\u062a \u0628\u06a9\u200c\u0627\u0646\u062f \u0631\u0627 \u0628\u0631\u0631\u0633\u06cc \u06a9\u0646\u06cc\u062f.');
+    }
+  });
+
+  // nav / scroll / init
+  const nav = $('#nav');
+  function onScroll(){
+    const y = window.scrollY;
+    nav.classList.toggle('solid', y > 40);
+    const st = $('#slideStack');
+    const shift = Math.min(y * 0.25, 180);
+    st.style.transform = `translateY(${shift}px)`;
+    $$('.slide-photo', st).forEach(ph=>{
+      ph.style.transform = `scale(${1.04 + Math.min(y,700)/3500}) translateY(${y*0.04}px)`;
+    });
+  }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  window.addEventListener('resize', ()=>{ layoutRail(); });
+  window.addEventListener('load', ()=>{ layoutRail(); });
+
+  // auth UI
+  function applyAuthUI(){
+    const btn = $('#authBtn');
+    const locked = $('#adminLocked');
+    const area = $('#adminArea');
+    const status = $('#adminStatus');
+    const auth = loadAuth();
+    if(btn) btn.textContent = isAdmin ? ('\u0645\u062f\u06cc\u0631: ' + auth.username) : '\u0648\u0631\u0648\u062f \u0645\u062f\u06cc\u0631';
+    if(locked) locked.style.display = isAdmin ? 'none' : '';
+    if(area) area.style.display = isAdmin ? '' : 'none';
+    if(status) status.textContent = isAdmin ? '\u0648\u0627\u0631\u062f \u0634\u062f\u0647' : '\u062e\u0627\u0631\u062c \u0634\u062f\u0647';
+    const userInput = $('#adminUserInput');
+    if(userInput && !userInput.value) userInput.value = auth.username;
+    // hide admin-only extra in detail when open
+    const extra = document.getElementById('detailAdminExtra');
+    if(extra) extra.style.display = isAdmin ? '' : 'none';
+    const addr = document.getElementById('detailAddress');
+    const own = document.getElementById('detailOwnerPhone');
+    if(!isAdmin){ if(addr) addr.textContent=''; if(own) own.textContent=''; }
+  }
+
+  function openLogin(){
+    const m = $('#loginModal');
+    if(!m) return;
+    $('#loginNote').textContent = '';
+    $('#loginPass').value = '';
+    const auth = loadAuth();
+    $('#loginUser').value = auth.username || 'admin';
+    m.classList.add('show');
+    m.setAttribute('aria-hidden','false');
+  }
+  function closeLogin(){
+    const m = $('#loginModal');
+    if(!m) return;
+    m.classList.remove('show');
+    m.setAttribute('aria-hidden','true');
+  }
+
+  $('#authBtn').addEventListener('click', ()=>{
+    if(isAdmin){
+      document.getElementById('property-manager').scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      openLogin();
+    }
+  });
+  $('#openLoginFromLock').addEventListener('click', openLogin);
+  $('#loginBackdrop').addEventListener('click', closeLogin);
+  $('#loginClose').addEventListener('click', closeLogin);
+  $('#loginCancel').addEventListener('click', closeLogin);
+
+  $('#loginForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    const u = $('#loginUser').value.trim();
+    const p = $('#loginPass').value;
+    const auth = loadAuth();
+    if(u === auth.username && p === auth.password){
+      setSession(true);
+      closeLogin();
+      document.getElementById('property-manager').scrollIntoView({behavior:'smooth', block:'start'});
+    } else {
+      $('#loginNote').textContent = '\u0646\u0627\u0645 \u06a9\u0627\u0631\u0628\u0631\u06cc \u06cc\u0627 \u0631\u0645\u0632 \u0639\u0628\u0648\u0631 \u0646\u0627\u062f\u0631\u0633\u062a \u0627\u0633\u062a.';
+    }
+  });
+
+  $('#logoutBtn').addEventListener('click', ()=>{
+    setSession(false);
+    clearForm();
+    setNote('\u0627\u0632 \u062d\u0633\u0627\u0628 \u0645\u062f\u06cc\u0631 \u062e\u0627\u0631\u062c \u0634\u062f\u06cc\u062f.');
+  });
+
+  $('#adminSettingsForm').addEventListener('submit', (e)=>{
+    e.preventDefault();
+    if(!isAdmin) return;
+    const newUser = $('#adminUserInput').value.trim();
+    const newPass = $('#adminPassInput').value;
+    const confirm = $('#adminPassConfirm').value;
+    if(!newUser){ $('#adminSettingsNote').textContent = '\u0646\u0627\u0645 \u06a9\u0627\u0631\u0628\u0631\u06cc \u0646\u0645\u06cc\u200c\u062a\u0648\u0627\u0646\u062f \u062e\u0627\u0644\u06cc \u0628\u0627\u0634\u062f.'; return; }
+    if(newPass || confirm){
+      if(newPass.length < 4){ $('#adminSettingsNote').textContent = '\u0631\u0645\u0632 \u0639\u0628\u0648\u0631 \u0628\u0627\u06cc\u062f \u062d\u062f\u0627\u0642\u0644 \u06f4 \u06a9\u0627\u0631\u0627\u06a9\u062a\u0631 \u0628\u0627\u0634\u062f.'; return; }
+      if(newPass !== confirm){ $('#adminSettingsNote').textContent = '\u062a\u06a9\u0631\u0627\u0631 \u0631\u0645\u0632 \u0639\u0628\u0648\u0631 \u0645\u0637\u0627\u0628\u0642\u062a \u0646\u062f\u0627\u0631\u062f.'; return; }
+    }
+    const current = loadAuth();
+    saveAuth({ username: newUser, password: newPass ? newPass : current.password });
+    $('#adminPassInput').value = '';
+    $('#adminPassConfirm').value = '';
+    $('#adminSettingsNote').textContent = '\u062a\u0646\u0638\u06cc\u0645\u0627\u062a \u0645\u062f\u06cc\u0631 \u0630\u062e\u06cc\u0631\u0647 \u0634\u062f.';
+    applyAuthUI();
+  });
+
+  loadSession();
+  fillBackendForm();
+  loadProps().then(()=>{
+    renderCards();
+    renderManagerList();
+    if(hasBackendCfg()){
+      // backend note already set by loadProps()
+    } else if(sharedDataAvailable){
+      setPublishNote('اطلاعات از فایل properties.json بارگذاری شد. برای ذخیره خودکار برای همه کاربران، بک‌اند Supabase را تنظیم کنید.');
+      setBackendNote('بک‌اند تنظیم نشده است (فعلاً از فایل/حالت محلی استفاده می‌شود).');
+    } else {
+      setPublishNote('بک‌اند تنظیم نشده و فایل properties.json پیدا نشد؛ تغییرات فعلاً فقط محلی است.');
+      setBackendNote('بک‌اند تنظیم نشده است (حالت محلی فعال).');
+    }
+  }).catch((err)=>{
+    console.error(err);
+    renderCards();
+    renderManagerList();
+    setPublishNote('خطا در بارگذاری اولیه داده‌ها.');
+    setBackendNote('خطا در بارگذاری اولیه: ' + (err && err.message ? err.message : err));
+  });
+  buildHero();
+  renderCards();
+  renderManagerList();
+  renderMediaPreview();
+  applyAuthUI();
+  startAuto();
+  onScroll();
+})();
+</script>
+</body>
+</html>

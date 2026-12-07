@@ -1,0 +1,6 @@
+{
+  "url": "https://YOUR_PROJECT.supabase.co",
+  "key": "YOUR_SUPABASE_ANON_KEY",
+  "table": "properties",
+  "rowId": "main"
+}
