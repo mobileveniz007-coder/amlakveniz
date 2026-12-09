@@ -789,11 +789,11 @@
         const base = (shared && shared.length) ? shared : (userProps.length ? userProps : normalizeProps(DEFAULTS));
         userProps = base;
         try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
-        setBackendNote('خطای بک‌اند: ' + (e.message||e));
-        } else {
-          userProps = remote.list;
+        setBackendNote('بک‌اند متصل است ولی داده اولیه ندارد. روی «ارسال داده‌های فعلی به بک‌اند» کلیک کنید.');
+      } else {
+        userProps = remote.list;
         try{ localStorage.setItem(STORAGE, JSON.stringify(userProps)); }catch{}
-        setBackendNote('خطای بک‌اند: ' + (e.message||e));
+        setBackendNote('بک‌اند متصل است؛ تغییرات مدیر برای همه کاربران ذخیره می‌شود.');
       }
       return;
     }
