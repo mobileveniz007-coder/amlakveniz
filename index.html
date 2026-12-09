@@ -632,7 +632,6 @@
     if(fileCfg){
       saveBackendCfg(fileCfg);
       fillBackendForm();
-      setBackendNote('خطای بک‌اند: ' + (e.message||e));
       return fileCfg;
     }
     // ignore placeholder config saved locally
@@ -1324,7 +1323,6 @@
     if($('#sbKey')) $('#sbKey').value = c.key || '';
     if($('#sbTable')) $('#sbTable').value = c.table || 'properties';
     if($('#sbRowId')) $('#sbRowId').value = c.rowId || 'main';
-    if(hasBackendCfg()) setBackendNote('خطای بک‌اند: ' + (e.message||e));
   }
 
   $('#saveBackendBtn').addEventListener('click', async ()=>{
