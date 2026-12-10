@@ -90,7 +90,14 @@
   .choice-list{display:flex;flex-wrap:wrap;gap:8px}
   .choice{padding:10px 14px;border-radius:12px;background:#f8f1ec;border:1px solid rgba(29,26,28,.07);font-size:13px;font-weight:600}
   .choice:hover,.choice.selected{background:var(--ink);color:#fff}
-  .budget-row input[type=range]{width:100%;accent-color:var(--orange)}
+  /* the global reset (background:none; border:0) hides the native slider, so it is styled explicitly */
+  .budget-row input[type=range]{-webkit-appearance:none;appearance:none;display:block;width:100%;height:28px;margin:0;padding:0;background:transparent;border:0;outline:none;cursor:pointer;touch-action:pan-y}
+  .budget-row input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:#eadfd8}
+  .budget-row input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:22px;height:22px;margin-top:-8px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:grab}
+  .budget-row input[type=range]:active::-webkit-slider-thumb{cursor:grabbing}
+  .budget-row input[type=range]::-moz-range-track{height:6px;border-radius:6px;background:#eadfd8}
+  .budget-row input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:var(--orange);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28);cursor:grab}
+  .budget-row input[type=range]:focus-visible::-webkit-slider-thumb{outline:2px solid var(--ink);outline-offset:2px}
   .budget-val{margin-top:10px;font-size:16px;font-weight:700}
   .budget-val small{font-size:12px;color:var(--light);font-weight:500}
   .section{padding:0 var(--pad) 90px;position:relative;z-index:14}
@@ -1272,11 +1279,13 @@
     $('#subType').textContent = filter.type || '\u0647\u0645\u0647 \u0646\u0648\u0639\u200c\u0647\u0627';
     closePops(); renderCards();
   });
+  let budgetRaf = 0;
   $('#budgetInput').addEventListener('input', (e)=>{
     filter.budget = Number(e.target.value);
     $('#budgetValue').textContent = fmtPrice(filter.budget);
     $('#subBudget').textContent = filter.budget >= 1000 ? '\u0628\u062f\u0648\u0646 \u0645\u062d\u062f\u0648\u062f\u06cc\u062a' : '\u062a\u0627 ' + fmtPrice(filter.budget) + ' \u0645\u06cc\u0644\u06cc\u0627\u0631\u062f';
-    renderCards();
+    if(budgetRaf) cancelAnimationFrame(budgetRaf);
+    budgetRaf = requestAnimationFrame(()=>{ budgetRaf = 0; renderCards(); });
   });
 
   $('#searchForm').addEventListener('submit', (e)=>{
