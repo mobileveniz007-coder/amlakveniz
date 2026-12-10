@@ -268,7 +268,7 @@
         </div>
         <div class="field" data-field="type">
           <span class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="m3 10 9-7 9 7"/><path d="M5 10v10h14V10"/></svg></span>
-          <div><span class="field-label">نوع ملک</span><span class="field-sub" id="subType">آپارتمان، ویلا، اداری...</span></div>
+          <div><span class="field-label">نوع ملک</span><span class="field-sub" id="subType">آپارتمان، ویلا، مغازه</span></div>
         </div>
         <div class="field" data-field="budget">
           <span class="field-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M20 7H4a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><circle cx="16" cy="13" r="1.5"/></svg></span>
@@ -299,16 +299,14 @@
             <button type="button" class="choice" data-ptype="">همه</button>
             <button type="button" class="choice" data-ptype="آپارتمان">آپارتمان</button>
             <button type="button" class="choice" data-ptype="ویلا">ویلا</button>
-            <button type="button" class="choice" data-ptype="خانه">خانه</button>
-            <button type="button" class="choice" data-ptype="اداری">اداری</button>
-            <button type="button" class="choice" data-ptype="زمین">زمین</button>
+            <button type="button" class="choice" data-ptype="مغازه">مغازه</button>
           </div>
         </div>
         <div class="popover budget-pop" id="budgetPop">
-          <div class="pop-title">سقف بودجه (میلیون تومان)</div>
+          <div class="pop-title">سقف بودجه (میلیارد تومان)</div>
           <div class="budget-row">
-            <input id="budgetInput" type="range" min="500" max="60000" step="500" value="60000">
-            <div class="budget-val"><span id="budgetValue">۶۰،۰۰۰</span> <small>میلیون تومان</small></div>
+            <input id="budgetInput" type="range" min="1" max="1000" step="1" value="1000">
+            <div class="budget-val"><span id="budgetValue">۱۰۰۰</span> <small>میلیارد تومان</small></div>
           </div>
         </div>
       </form>
@@ -362,13 +360,13 @@
         <div class="form-row">
           <label class="f"><span>نوع ملک</span>
             <select id="propType">
-              <option>آپارتمان</option><option>ویلا</option><option>خانه</option><option>اداری</option><option>زمین</option>
+              <option>آپارتمان</option><option>ویلا</option><option>مغازه</option>
             </select>
           </label>
           <label class="f"><span>منطقه / محله</span><input id="propArea" required placeholder="مثلاً سعادت‌آباد، تهران"></label>
         </div>
         <div class="form-row">
-          <label class="f"><span>قیمت (میلیون تومان)</span><input id="propPrice" type="number" min="0" step="1" required placeholder="مثلاً 12500"></label>
+          <label class="f"><span>قیمت (میلیارد تومان)</span><input id="propPrice" type="number" min="0" step="0.001" required placeholder="مثلاً 12.5"></label>
           <label class="f"><span>متراژ (متر)</span><input id="propSize" type="number" min="0" step="1" placeholder="مثلاً 120"></label>
         </div>
         <div class="form-row">
@@ -552,12 +550,12 @@
 
   const DEFAULTS = [
     {id:'d1', name:'\u0648\u06cc\u0644\u0627\u06cc \u0645\u062f\u0631\u0646 \u0627\u0644\u0647\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u0648\u06cc\u0644\u0627', area:'\u0627\u0644\u0647\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:45000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:320, beds:4, phone:'021-22000001', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0627\u0644\u0647\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0641\u0631\u0634\u062a\u0647', desc:'\u0648\u06cc\u0644\u0627\u06cc \u0644\u0648\u06a9\u0633 \u0628\u0627 \u0646\u0648\u0631\u06af\u06cc\u0631\u06cc \u0639\u0627\u0644\u06cc\u060c \u062d\u06cc\u0627\u0637 \u062f\u0644\u200c\u0628\u0627\u0632 \u0648 \u062f\u0633\u062a\u0631\u0633\u06cc \u0633\u0631\u06cc\u0639.', photos:[DEMO[0],INTERIORS[0],INTERIORS[1],INTERIORS[2]], video:''},
-    {id:'d2', name:'\u062e\u0627\u0646\u0647 \u0628\u0627\u063a \u0646\u06cc\u0627\u0648\u0631\u0627\u0646', deal:'\u0641\u0631\u0648\u0634', type:'\u062e\u0627\u0646\u0647', area:'\u0646\u06cc\u0627\u0648\u0631\u0627\u0646\u060c \u062a\u0647\u0631\u0627\u0646', price:38500, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:280, beds:3, phone:'021-22000002', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0646\u06cc\u0627\u0648\u0631\u0627\u0646\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u062c\u0645\u0627\u0631\u0627\u0646', desc:'\u062e\u0627\u0646\u0647 \u0628\u0627\u063a \u0622\u0631\u0627\u0645 \u0628\u0627 \u0645\u0639\u0645\u0627\u0631\u06cc \u06a9\u0644\u0627\u0633\u06cc\u06a9 \u0648 \u0641\u0636\u0627\u06cc \u0633\u0628\u0632 \u062e\u0635\u0648\u0635\u06cc.', photos:[DEMO[1],INTERIORS[1],INTERIORS[0],INTERIORS[2]], video:''},
+    {id:'d2', name:'\u062e\u0627\u0646\u0647 \u0628\u0627\u063a \u0646\u06cc\u0627\u0648\u0631\u0627\u0646', deal:'\u0641\u0631\u0648\u0634', type:'\u0648\u06cc\u0644\u0627', area:'\u0646\u06cc\u0627\u0648\u0631\u0627\u0646\u060c \u062a\u0647\u0631\u0627\u0646', price:38500, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:280, beds:3, phone:'021-22000002', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0646\u06cc\u0627\u0648\u0631\u0627\u0646\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u062c\u0645\u0627\u0631\u0627\u0646', desc:'\u062e\u0627\u0646\u0647 \u0628\u0627\u063a \u0622\u0631\u0627\u0645 \u0628\u0627 \u0645\u0639\u0645\u0627\u0631\u06cc \u06a9\u0644\u0627\u0633\u06cc\u06a9 \u0648 \u0641\u0636\u0627\u06cc \u0633\u0628\u0632 \u062e\u0635\u0648\u0635\u06cc.', photos:[DEMO[1],INTERIORS[1],INTERIORS[0],INTERIORS[2]], video:''},
     {id:'d3', name:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646 \u0644\u0648\u06a9\u0633 \u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f', deal:'\u0641\u0631\u0648\u0634', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f\u060c \u062a\u0647\u0631\u0627\u0646', price:18200, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:165, beds:3, phone:'021-22000003', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0633\u0639\u0627\u062f\u062a\u200c\u0622\u0628\u0627\u062f\u060c \u0628\u0644\u0648\u0627\u0631 \u062f\u0631\u06cc\u0627', desc:'\u0648\u0627\u062d\u062f \u0646\u0648\u0633\u0627\u0632 \u0628\u0627 \u067e\u0644\u0627\u0646 \u06a9\u0627\u0631\u0628\u0631\u062f\u06cc \u0648 \u0686\u0634\u0645\u200c\u0627\u0646\u062f\u0627\u0632 \u0634\u0647\u0631\u06cc.', photos:[DEMO[2],INTERIORS[2],INTERIORS[0]], video:''},
     {id:'d4', name:'\u067e\u0646\u062a\u200c\u0647\u0627\u0648\u0633 \u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647', deal:'\u0627\u062c\u0627\u0631\u0647', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:250, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 / \u0645\u0627\u0647', size:210, beds:3, phone:'021-22000004', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0632\u0639\u0641\u0631\u0627\u0646\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0648\u0644\u06cc\u200c\u0639\u0635\u0631', desc:'\u067e\u0646\u062a\u200c\u0647\u0627\u0648\u0633 \u0645\u0628\u0644\u0647 \u0628\u0627 \u062a\u0631\u0627\u0633 \u0628\u0632\u0631\u06af \u0648 \u0648\u06cc\u0648 \u0628\u0627\u0632.', photos:[DEMO[3],INTERIORS[0],INTERIORS[2]], video:''},
     {id:'d5', name:'\u0633\u0648\u0626\u06cc\u062a \u062f\u0646\u062c \u0648\u0646\u06a9', deal:'\u0631\u0647\u0646 \u0648 \u0627\u062c\u0627\u0631\u0647', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0648\u0646\u06a9\u060c \u062a\u0647\u0631\u0627\u0646', price:850, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u0631\u0647\u0646', size:75, beds:1, phone:'021-22000005', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0648\u0646\u06a9\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0628\u0631\u0627\u0632\u06cc\u0644', desc:'\u0633\u0648\u0626\u06cc\u062a \u0634\u06cc\u06a9 \u0646\u0632\u062f\u06cc\u06a9 \u0645\u062a\u0631\u0648 \u0648 \u0645\u0631\u0627\u06a9\u0632 \u062e\u0631\u06cc\u062f.', photos:[DEMO[4],INTERIORS[1]], video:''},
     {id:'d6', name:'\u0628\u0631\u062c \u0622\u0633\u0645\u0627\u0646 \u0641\u0631\u0645\u0627\u0646\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0641\u0631\u0645\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:32000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:240, beds:3, phone:'021-22000006', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0641\u0631\u0645\u0627\u0646\u06cc\u0647\u060c \u0645\u0631\u06a9\u0632 \u0628\u0631\u062c\u200c\u0647\u0627', desc:'\u0628\u0631\u062c \u0645\u062f\u0631\u0646 \u0628\u0627 \u0627\u0645\u0646\u06cc\u062a \u0648 \u0627\u0645\u06a9\u0627\u0646\u0627\u062a \u06a9\u0627\u0645\u0644.', photos:[DEMO[5],INTERIORS[2],INTERIORS[1]], video:''},
-    {id:'d7', name:'\u0639\u0645\u0627\u0631\u062a \u06a9\u0644\u0627\u0633\u06cc\u06a9 \u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u062e\u0627\u0646\u0647', area:'\u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:58000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:420, beds:5, phone:'021-22000007', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u067e\u0648\u0631\u0627\u0628\u0631\u0627\u0647\u06cc\u0645\u06cc', desc:'\u0639\u0645\u0627\u0631\u062a \u0641\u0627\u062e\u0631 \u0628\u0627 \u0645\u0639\u0645\u0627\u0631\u06cc \u0686\u0634\u0645\u200c\u0646\u0648\u0627\u0632.', photos:[DEMO[6],INTERIORS[0],INTERIORS[1],INTERIORS[2]], video:''},
+    {id:'d7', name:'\u0639\u0645\u0627\u0631\u062a \u06a9\u0644\u0627\u0633\u06cc\u06a9 \u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647', deal:'\u0641\u0631\u0648\u0634', type:'\u0648\u06cc\u0644\u0627', area:'\u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647\u060c \u062a\u0647\u0631\u0627\u0646', price:58000, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 \u062a\u0648\u0645\u0627\u0646', size:420, beds:5, phone:'021-22000007', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u06a9\u0627\u0645\u0631\u0627\u0646\u06cc\u0647\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u067e\u0648\u0631\u0627\u0628\u0631\u0627\u0647\u06cc\u0645\u06cc', desc:'\u0639\u0645\u0627\u0631\u062a \u0641\u0627\u062e\u0631 \u0628\u0627 \u0645\u0639\u0645\u0627\u0631\u06cc \u0686\u0634\u0645\u200c\u0646\u0648\u0627\u0632.', photos:[DEMO[6],INTERIORS[0],INTERIORS[1],INTERIORS[2]], video:''},
     {id:'d8', name:'\u0648\u0627\u062d\u062f \u0645\u0628\u0644\u0647 \u0634\u0647\u0631\u06a9 \u063a\u0631\u0628', deal:'\u0627\u062c\u0627\u0631\u0647', type:'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646', area:'\u0634\u0647\u0631\u06a9 \u063a\u0631\u0628\u060c \u062a\u0647\u0631\u0627\u0646', price:180, unit:'\u0645\u06cc\u0644\u06cc\u0648\u0646 / \u0645\u0627\u0647', size:130, beds:2, phone:'021-22000008', address:'\u062a\u0647\u0631\u0627\u0646\u060c \u0634\u0647\u0631\u06a9 \u063a\u0631\u0628\u060c \u062e\u06cc\u0627\u0628\u0627\u0646 \u0627\u06cc\u0631\u0627\u0646\u200c\u0632\u0645\u06cc\u0646', desc:'\u0648\u0627\u062d\u062f \u0645\u0628\u0644\u0647 \u0648 \u062a\u0645\u06cc\u0632\u060c \u062a\u062d\u0648\u06cc\u0644 \u0641\u0648\u0631\u06cc.', photos:[DEMO[7],INTERIORS[2]], video:''}
   ];
 
@@ -569,7 +567,7 @@
   const BACKEND_CFG_KEY = 'krung_backend_cfg_v1';
   const BACKEND_CONFIG_URL = './backend-config.json';
   let userProps = [];
-  let filter = { deal:'', type:'', budget:60000, area:'' };
+  let filter = { deal:'', type:'', budget:1000, area:'' };
   let activeSlide = 0, sliding = false, autoTimer = null;
   let detailKey = null;
   let liked = new Set();
@@ -903,6 +901,24 @@
   function allProps(){ return userProps; }
   function getProp(key){ return allProps().find(p => p.id === key); }
   function fmtPrice(p){ return faNum(String(Number(p||0))); }
+  // prices are stored in million tomans; sale/buy deals are shown in billion tomans
+  const isSaleDeal = d => d === 'فروش' || d === 'خرید';
+  function fmtBillion(m){
+    const n = Number((Number(m||0) / 1000).toFixed(3));
+    return faNum(String(n).replace('.', '٫'));
+  }
+  function priceParts(p){
+    if(isSaleDeal(p.deal)) return { num: fmtBillion(p.price), unit: 'میلیارد تومان' };
+    return { num: fmtPrice(p.price), unit: unitForDeal(p.deal) };
+  }
+  function syncPriceField(){
+    const input = $('#propPrice'); if(!input) return;
+    const sale = isSaleDeal($('#propDeal').value);
+    const label = input.closest('label').firstElementChild;
+    if(label) label.textContent = sale ? 'قیمت (میلیارد تومان)' : 'مبلغ (میلیون تومان)';
+    input.step = sale ? '0.001' : '1';
+    input.placeholder = sale ? 'مثلاً 12.5' : 'مثلاً 250';
+  }
   function unitForDeal(deal){
     if(deal==='\u0627\u062c\u0627\u0631\u0647') return '\u0645\u06cc\u0644\u06cc\u0648\u0646 / \u0645\u0627\u0647';
     if(deal==='\u0631\u0647\u0646' || deal==='\u0631\u0647\u0646 \u0648 \u0627\u062c\u0627\u0631\u0647') return '\u0645\u06cc\u0644\u06cc\u0648\u0646 \u0631\u0647\u0646';
@@ -1053,7 +1069,7 @@
     if(filter.deal && p.deal !== filter.deal) return false;
     if(filter.type && p.type !== filter.type) return false;
     const price = Number(p.price||0);
-    if(filter.budget && filter.budget < 60000 && price > filter.budget) return false;
+    if(filter.budget && filter.budget < 1000 && price > filter.budget * 1000) return false; // price is stored in million tomans
     return true;
   }
   function cardHTML(p, delay=0){
@@ -1063,7 +1079,7 @@
     <article class="card" data-id="${esc(p.id)}" style="transition-delay:${delay}ms">
       <div class="card-img" style="background-image:url('${img}')"></div>
       <div class="card-shade"></div>
-      <div class="card-price">${fmtPrice(p.price)}<span>${esc(p.unit||unitForDeal(p.deal))}</span></div>
+      <div class="card-price">${priceParts(p).num}<span>${esc(priceParts(p).unit)}</span></div>
       <div class="card-deal">${esc(p.deal||'')}</div>
       <button class="heart-btn ${likedOn?'liked':''}" data-like="${esc(p.id)}" aria-label="save">
         <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M20.8 5.6a5.2 5.2 0 0 0-7.4 0L12 7l-1.4-1.4a5.2 5.2 0 1 0-7.4 7.4L12 21l8.8-8a5.2 5.2 0 0 0 0-7.4z"/></svg>
@@ -1098,8 +1114,8 @@
     $('#detailName').textContent = p.name || '';
     $('#detailLoc').textContent = p.area || '';
     $('#detailDesc').textContent = p.desc || '\u062a\u0648\u0636\u06cc\u062d\u0627\u062a\u06cc \u062b\u0628\u062a \u0646\u0634\u062f\u0647 \u0627\u0633\u062a.';
-    $('#detailPrice').textContent = fmtPrice(p.price);
-    $('#detailUnit').textContent = p.unit || unitForDeal(p.deal);
+    $('#detailPrice').textContent = priceParts(p).num;
+    $('#detailUnit').textContent = priceParts(p).unit;
     $('#detailDeal').textContent = p.deal || '?';
     $('#detailType').textContent = p.type || '?';
     $('#detailSize').textContent = p.size ? faNum(p.size) + ' \u0645\u062a\u0631' : '?';
@@ -1259,7 +1275,7 @@
   $('#budgetInput').addEventListener('input', (e)=>{
     filter.budget = Number(e.target.value);
     $('#budgetValue').textContent = fmtPrice(filter.budget);
-    $('#subBudget').textContent = filter.budget >= 60000 ? '\u0628\u062f\u0648\u0646 \u0645\u062d\u062f\u0648\u062f\u06cc\u062a' : '\u062a\u0627 ' + fmtPrice(filter.budget) + ' \u0645\u06cc\u0644\u06cc\u0648\u0646';
+    $('#subBudget').textContent = filter.budget >= 1000 ? '\u0628\u062f\u0648\u0646 \u0645\u062d\u062f\u0648\u062f\u06cc\u062a' : '\u062a\u0627 ' + fmtPrice(filter.budget) + ' \u0645\u06cc\u0644\u06cc\u0627\u0631\u062f';
     renderCards();
   });
 
@@ -1268,11 +1284,11 @@
     document.getElementById('stays').scrollIntoView({behavior:'smooth', block:'start'});
   });
   $('#seeAllBtn').addEventListener('click', ()=>{
-    filter = {deal:'', type:'', budget:60000, area:''};
+    filter = {deal:'', type:'', budget:1000, area:''};
     $('#subDeal').textContent='\u0647\u0645\u0647 \u0645\u0639\u0627\u0645\u0644\u0627\u062a';
     $('#subType').textContent='\u0647\u0645\u0647 \u0646\u0648\u0639\u200c\u0647\u0627';
     $('#subBudget').textContent='\u0628\u062f\u0648\u0646 \u0645\u062d\u062f\u0648\u062f\u06cc\u062a';
-    $('#budgetInput').value = 60000; $('#budgetValue').textContent = fmtPrice(60000);
+    $('#budgetInput').value = 1000; $('#budgetValue').textContent = fmtPrice(1000);
     $$('.choice', dealPop).forEach(x=>x.classList.toggle('selected', x.dataset.deal===''));
     $$('.choice', typePop).forEach(x=>x.classList.toggle('selected', x.dataset.ptype===''));
     renderCards();
@@ -1351,6 +1367,7 @@
 
   function clearForm(){
     $('#propertyForm').reset();
+    syncPriceField();
     $('#propId').value='';
     pendingPhotos=[]; pendingVideo='';
     $('#saveBtn').textContent='\u0630\u062e\u06cc\u0631\u0647 \u0645\u0644\u06a9';
@@ -1358,6 +1375,8 @@
     renderMediaPreview();
   }
   $('#resetBtn').addEventListener('click', clearForm);
+  $('#propDeal').addEventListener('change', syncPriceField);
+  syncPriceField();
   function fillBackendForm(){
     const c = getBackendCfg();
     if($('#sbUrl')) $('#sbUrl').value = c.url || '';
@@ -1471,7 +1490,7 @@
       deal: $('#propDeal').value,
       type: $('#propType').value,
       area: $('#propArea').value.trim(),
-      price: Number($('#propPrice').value || 0),
+      price: isSaleDeal($('#propDeal').value) ? Math.round(Number($('#propPrice').value || 0) * 1000) : Math.round(Number($('#propPrice').value || 0)),
       unit: unitForDeal($('#propDeal').value),
       size: Number($('#propSize').value || 0),
       beds: Number($('#propBeds').value || 0),
@@ -1513,7 +1532,7 @@
           <div class="badges">
             <span class="badge deal">${esc(p.deal)}</span>
             <span class="badge">${esc(p.type||'')}</span>
-            <span class="badge">${fmtPrice(p.price)} ${esc(p.unit||'')}</span>
+            <span class="badge">${priceParts(p).num} ${esc(priceParts(p).unit)}</span>
           </div>
           <div class="private-note" style="margin-bottom:10px">
             <div><b>\u0622\u062f\u0631\u0633 \u06a9\u0627\u0645\u0644:</b> ${esc(p.address||'?')}</div>
@@ -1533,9 +1552,20 @@
     $('#propId').value = p.id;
     $('#propTitle').value = p.name||'';
     $('#propDeal').value = p.deal||'\u0641\u0631\u0648\u0634';
-    $('#propType').value = p.type||'\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646';
+    (function(){
+      const sel = $('#propType');
+      sel.querySelectorAll('option[data-legacy]').forEach(o=>o.remove());
+      const t = p.type || '\u0622\u067e\u0627\u0631\u062a\u0645\u0627\u0646';
+      if(![...sel.options].some(o=>o.value === t)){
+        const o = document.createElement('option');
+        o.value = t; o.textContent = t; o.setAttribute('data-legacy','1');
+        sel.appendChild(o);
+      }
+      sel.value = t;
+    })();
     $('#propArea').value = p.area||'';
-    $('#propPrice').value = p.price||'';
+    syncPriceField();
+    $('#propPrice').value = p.price ? (isSaleDeal(p.deal||'فروش') ? Number((p.price/1000).toFixed(3)) : p.price) : '';
     $('#propSize').value = p.size||'';
     $('#propBeds').value = p.beds||'';
     $('#propPhone').value = p.phone||'';
